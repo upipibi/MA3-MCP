@@ -153,7 +153,7 @@ function M.register(tools, c, ctx)
   ctx.undos = ctx.undos or {}
 
   tools.ma3_status = {
-    description = "Console and plugin status: show name, software version, host type, plugin version, Lua enabled, uptime, request count, last backup, listening address. {log:true} adds the plugin's last log lines. Read-only.",
+    description = "Console and plugin status: show name, software version, host type, plugin version, Lua enabled, uptime, request count, last backup, listening address, and the Lua memory in kB (lua_kb now, lua_kb_start when the plugin started, lua_kb_peak highest seen after a request; collections and last_collect {from_kb, to_kb, ms}: the plugin's own garbage collections). {log:true} adds the plugin's last log lines. Read-only.",
     inputSchema = { type = "object", properties = { log = { type = "boolean", description = "include recent log lines" } } },
     handler = function(args)
       local r = {
@@ -162,6 +162,12 @@ function M.register(tools, c, ctx)
         uptime_s = math.floor((c:now() - (ctx.started_at or 0)) + 0.5), requests = ctx.request_count,
         last_backup = ctx.last_backup, address = ctx.address,
       }
+      -- Lua memory (kB): now, when the plugin started, and the highest seen after a request. On a console it
+      -- is shared with the desk's own screens, so a client reading a lot watches these numbers.
+      if ctx.lua_kb then
+        r.lua_kb, r.lua_kb_start, r.lua_kb_peak = ctx.lua_kb(), ctx.lua_kb_start, ctx.lua_kb_peak
+        r.collections, r.last_collect = ctx.collections, ctx.last_collect   -- the plugin collects its own garbage
+      end
       if args and args.log and ctx.log then r.log_lines = ctx.log:lines() end
       return r
     end,

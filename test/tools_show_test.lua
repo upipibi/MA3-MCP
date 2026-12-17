@@ -71,3 +71,15 @@ h.describe("ma3_save", function()
   local r = tools.ma3_save.handler({}, ctx)
   h.eq(r.saved, "Show"); h.eq(fake.indirect[1], 'SaveShow "Show"')
 end)
+
+h.describe("ma3_backup copies the show file a chunk at a time, never whole (a show is 15 MB; the console shares its Lua memory)", function()
+  local _, tools, ctx, fs = setup("TestShow")
+  local big = string.rep("s", 3 * 1024 * 1024 + 17)
+  fs.files["/fake/shows/TestShow.show"] = big
+  fs.largest_read = 0
+  local r, err = tools.ma3_backup.handler({}, ctx)
+  h.truthy(r, tostring(err))
+  h.eq(r.bytes, #big)
+  h.eq(fs.files["/fake/shows/" .. r.backup .. ".show"], big, "the copy is the whole file")
+  h.truthy(fs.largest_read <= show.COPY_CHUNK, "no piece larger than a chunk: " .. fs.largest_read)
+end)

@@ -70,6 +70,9 @@ end
 
 M.HANDLER_LIMIT_S = 15
 M.HOOK_GAP_S = 0.05
+M.SPLICE_FROM = 16384            -- answer texts longer than this are spliced into the envelope
+local SPLICE_MARK = "@@ma3-mcp-answer-text@@"
+M.CONSOLE_ANSWER_LIMIT = 1500000   -- bytes of one tool answer on a console, before it is wrapped
 M.SLOW_S = 0.1
 
 function M:call_tool(params, ctx)
@@ -85,6 +88,10 @@ function M:call_tool(params, ctx)
     -- HANDLER_LIMIT_S (a hung console call cannot be stopped, see src/guard.lua).
     local admitted, why = g:admit()
     if admitted then admitted, why = g:admit_call(name, args) end
+    if admitted and ctx.memory_refusal then
+      local full = ctx.memory_refusal(name)
+      if full then admitted, why = false, full end
+    end
     if not admitted then
       ok, res, err = true, nil, why
     else
@@ -120,7 +127,16 @@ function M:call_tool(params, ctx)
     text, is_error = tostring(err or "tool returned nothing"), true
   else
     text, is_error = encode_result(res), false
+    -- A console answers small. The text is wrapped and escaped again on its way out, so a big one is
+    -- held several times over in the memory the desk's screens share. Refuse it here, before that.
+    if g and g.console and #text > M.CONSOLE_ANSWER_LIMIT then
+      local n = #text
+      text = string.format("[console-guard] the answer to %s is %d bytes, over the console's limit of %d: ask for less (a page, a limit, one object)", tostring(name), n, M.CONSOLE_ANSWER_LIMIT)
+      is_error = true
+      if ctx and ctx.log then ctx.log:add("refused: %s answer of %d bytes", tostring(name), n) end
+    end
   end
+  res = nil
   return {
     resultType = "complete",
     content = { { type = "text", text = text } },
@@ -200,6 +216,16 @@ function M:handle(req, ctx)
   elseif method == "tools/call" then
     local r, err = self:call_tool(params, ctx)
     if not r then return rpc_error(200, id, -32602, err) end
+    -- A long answer text is put into the envelope with one copy. Encoded as part of the envelope it is
+    -- copied once for every level it is nested in (five), which is memory a console does not have to spare.
+    local text = r.content and r.content[1] and r.content[1].text
+    if type(text) == "string" and #text > M.SPLICE_FROM then
+      r.content[1].text = SPLICE_MARK
+      local status, headers, shell = reply(200, { jsonrpc = "2.0", id = id, result = r })
+      r.content[1].text = text
+      local i, j = shell:find('"' .. SPLICE_MARK .. '"', 1, true)
+      if i then return status, headers, shell:sub(1, i - 1) .. json.encode(text) .. shell:sub(j + 1) end
+    end
     result = r
   else
     return rpc_error(404, id, -32601, "method not found: " .. tostring(method))

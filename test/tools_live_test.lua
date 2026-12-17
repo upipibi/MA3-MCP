@@ -248,7 +248,9 @@ local function prog_rig(master, host)
   if host then c.guard = guard.new({ console = host ~= "onPC", quarantine = {} }) end
   local tools, files = {}, {}
   local ctx = { budget_ms = 10000 }
-  live.register(tools, c, ctx, { fs = { read = function(p) return files[p] end } })
+  live.register(tools, c, ctx, { fs = {
+    size = function(p) return files[p] and #files[p] or nil end,
+    read_range = function(p, offset, n) return files[p] and files[p]:sub(offset + 1, offset + n) or nil end } })
   return fake, tools, ctx, files
 end
 
@@ -302,6 +304,10 @@ h.describe("ma3_programmer {values:true} adds the export of each part that holds
   h.eq(parts[1].xml, "<GMA3><ProgPart><Fixture/></ProgPart></GMA3>"); h.eq(parts[2].xml, nil)
   h.eq(fake.exported.addr, "UserProfile 5.1.1.3 Part 0"); h.eq(fake.exported.filename, "ma3_mcp_programmer.xml")
   h.eq(r.profiles[1].environments[1].programmer.parts[1].xml, nil)
+  -- a full programmer is as big as a song: only its first 200000 bytes are ever read
+  files["/fake/temp/ma3_mcp_programmer.xml"] = string.rep("x", 3000000)
+  local big = tools.ma3_programmer.handler({ values = true }, ctx)
+  h.eq(#big.profiles[2].environments[1].programmer.parts[1].xml, 200000)
 end)
 
 h.describe("ma3_programmer never touches the fifth child of an environment (not an object on 2.5.1.1)", function()

@@ -177,6 +177,11 @@ From = Single User (default, only the user who started recording) or All Users [
 | `EditSetting Timecode n` | open the settings pop-up [D] |
 | `Set Timecode n Property "Duration" 1 "AutoStop" 0`, `... "LoopMode" "Off"` | settings by command [M] |
 | `Set <track> Property "Target" "" /NC` | clear a track's target [M] |
+| `Set Timecode 1 Property "TCSlot" 2`, `Set Timecode 1 Thru 2 Property "TCSlot" 2` | move a show, or a range, to another slot; the offset stays, the frame readout follows [C 2026-12-17]. 0 = `<Selected>` [M] |
+| `Set Timecode 1 Thru Property "TCSlot" 2 If Tag "backup"` | only the shows carrying the tag. **`If` goes last**: in front of `Property` the console answers OK and changes nothing [C 2026-12-17] |
+
+Aaron's show has this as `Macro 40` `TC Slot 1` and `Macro 41` `TC Slot 2` for the shows tagged
+`backup` (`docs/jobs/2026-12-17-tc-slot-macros.md`). Switching a running show is not tested [?].
 
 **Building events by command (MA's own test #33162) [M]:**
 

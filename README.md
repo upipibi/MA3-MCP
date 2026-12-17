@@ -94,10 +94,15 @@ tools/song_vocab.py  a song's distinct looks, each printed once with the cues th
 tools/atlas/census_logged.py  class census of the object tree on onPC, one log line before each call
 tools/show_digest.py bulk-read dumps of a show -> one Markdown report
 tools/cue_timing.py, cue_values.py   cue fade table / per-cue values from a dump or an export
+tools/ma3_export.py  read one object's export a page at a time (needs plugin alpha.11; stops when the station's memory grows)
+tools/song_diff.py   what changed in a song between two exports: cue list, timing, stored values, looks
+tools/song_energy.py, song_sections.py   a song's loudness arc and per-section level from its recording and drum stem
+tools/psn_listen.py  print the tracker positions a PosiStageNet sender reports
+tools/track_cal.py   work out moving lights' patch positions from hand aims at tracked marks
 test/                plain-Lua test runner, fakes (console, socket, fs, display), tests
 spike/               throwaway console probes (gate zero, onPC facts)
 docs/                design, plan, research facts, conventions, programming style, install guide, job records (docs/jobs/)
-.claude/skills/      the ma3-housekeeping skill
+.claude/skills/      ma3-housekeeping (running a job), ma3-console (the map to what is known), ma3-tracking-calibration
 ```
 
 ## Security

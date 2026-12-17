@@ -16,6 +16,32 @@ console guard protects (the GUI's frame time).
   longitude, latitude: these drive the agenda's Dawn, Sunrise, Sunset, Dusk modes), Daylight Info,
   Time Server (Extern TimeSync Mode NTP or None; NTP gives UTC, the time zone makes it local).
 - **The IdleMaster or GlobalMaster station sets the session time**, whatever NTP the others use.
+- **How NTP is wired (studied 2026-12-06 from MA's menu files and the onPC 2.5.1.1 program text; not
+  tried on a station)** [M]:
+  - Three properties on `StationSettings.TimeConfig` (= `Root 2.1`): `TimeSyncMode` (None / NTP),
+    `NtpTimeserverIP`, `NtpTimeserverName` (`lib_menus/ui/setup/time_server.uixml`). Station
+    settings, so they stay with the station across show loads, and the console guard refuses them.
+  - The IP is what the client asks; the name is a helper. The program resolves the name
+    (`NtpResolveName`) and writes the result itself with `Set Root 2.1 Property 'NtpTimeserverIP'
+    '<ip>' /Indirect`. It also holds `Set Root 2.1 Property 'NtpTimeserverName' ''` [?: most likely
+    sent when an IP is typed by hand].
+  - NTP Monitor lines on a good sync: `NTP synchronization starts`, `Request NTP server <name>`,
+    `Found NTP server <name> (<ip>)`, `The UTC time is h:mm:ss`, `Session master in sync`, `NTP
+    synchronization ends`. Failures: `Resolving NTP server name caught an exception` (no DNS),
+    `Warning: failed to send NTP request data packet` (no route), `Warning: failure while receiving
+    NTP data packet` (no answer: firewall, wrong IP).
+  - A name needs a gateway and DNS on the interface (Menu > Network > My Interfaces > Extended;
+    the gateway was not saved before 2.5 [D: bug fixes 2.5]). An IP needs only a route.
+  - Time zone is a `Select Time Zone` grid of UTC offsets (`(UTC+h:mm)`), no place names. Daylight
+    saving properties exist (`DaylightSavingEnabled`, start / end day and month) but their menu block
+    is commented out in 2.5.1, so the offset is changed by hand twice a year.
+  - `_DebugNTP` toggles NTP debug output [?: never run]. Sync interval not found.
+  - **On the console, 2026-12-06** [C, Aaron at the desk]: mode NTP with only the name
+    `time.apple.com` left Server IP empty (the name did not resolve); after his change (the IP
+    `17.253.2.37` typed or DNS set, he did not say which) the clock synced and read 14:48:19 while
+    this Mac read 08:48:39 CST = 14:48:39 UTC, so the session time shows UTC until the time zone is set.
+  - Apple: `time.apple.com` answers from the nearest site (from this Mac: New York, Ashburn); no
+    Chicago-only name resolves.
 - On onPC for macOS: do not change the Mac's system time while onPC runs (time conflicts).
 - Clock Viewer: Session Time (Digital, AM/PM, dates, time to or since Dawn, Sunrise, Sunset, Dusk),
   Time Zone, **Timecode** slot (or the selected one), **Timer** (with start, pause, stop); digit

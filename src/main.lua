@@ -21,7 +21,7 @@ local guard = require("guard")
 local ui = require("ui")
 
 local M = {}
-M.VERSION = "0.2.0-alpha.9"
+M.VERSION = "0.2.0-alpha.11"
 M.PORT = 9800
 M.PROD_PREFIX = "^10%.11%.(%d+)%."   -- the production /20 this plugin was built for; override with Plugin "MA3 MCP" "bind <ip>"
 M.SETTINGS_FILE = "ma3_mcp_settings.json"
@@ -51,16 +51,90 @@ Never pass Thru, +, or * on Page/Executor addresses (the console hangs); the too
 On a console the plugin only touches objects proven safe there (show data, command history, drives, timecode slots); anything else is refused with [console-guard]: explore it on onPC first. Never run looping or exploratory reads against a console. At most 8 requests a second on a console.
 Group commands into ma3_command {undo_group} and close with ma3_undo_close so one Oops reverts the job.]]
 
+M.BIG_ANSWER = 200000   -- an answer over this many bytes is logged with the Lua memory before and after
+
+-- The Lua memory in use, in kB. On a console this is the memory the desk's own screens share.
+function M.lua_kb()
+  local ok, kb = pcall(collectgarbage, "count")
+  return ok and type(kb) == "number" and math.floor(kb) or nil
+end
+
+M.COLLECT_AT_KB = 2048   -- garbage the plugin lets pile up before it collects (kB)
+M.CEILING_KB = 65536     -- Lua memory above the level at plugin start at which a console runs nothing but ma3_status
+
 local S = { running = false }
+
+-- A console frees the plugin's garbage late. Measured on a grandMA3 light, 2026-12-03, with alpha.10:
+-- eight export pages left 16 MB behind (8.5 MB at start, 26.5 MB after); it was still there half a minute
+-- later and gone ten minutes later. A run of big reads outruns that, which is how a morning of reads on
+-- alpha.9 took the console down. So the plugin cleans up
+-- after itself: once an answer has gone out and at least COLLECT_AT_KB has piled up since the last time,
+-- it runs a full collection, and notes what that freed and how long it took.
+function M.keep_memory(force)
+  local ctx = S.ctx
+  local kb = ctx and M.lua_kb()
+  if not kb then return end
+  if not force and kb - (ctx.lua_kb_floor or kb) < M.COLLECT_AT_KB then return end
+  local now = S.deps and S.deps.now or os.clock
+  local t0 = now()
+  pcall(collectgarbage, "collect")
+  local after = M.lua_kb() or kb
+  local ms = math.floor((now() - t0) * 1000 + 0.5)
+  ctx.lua_kb_floor = after
+  ctx.collections = (ctx.collections or 0) + 1
+  ctx.last_collect = { from_kb = kb, to_kb = after, ms = ms }
+  if S.log and (kb - after >= 1024 or ms >= 20) then S.log:add("collected: Lua %d kB > %d kB in %d ms", kb, after, ms) end
+  return after
+end
+
+-- The seatbelt behind keep_memory: if the memory stands CEILING_KB above its level at plugin start even
+-- after a collection, something holds on to it, and a console runs nothing more but ma3_status.
+function M.memory_refusal(name)
+  local ctx = S.ctx
+  if not (ctx and S.console_host) or name == "ma3_status" then return nil end
+  local kb = M.lua_kb()
+  if not (kb and ctx.lua_kb_start) or kb - ctx.lua_kb_start <= M.CEILING_KB then return nil end
+  kb = M.keep_memory(true) or kb
+  if kb - ctx.lua_kb_start <= M.CEILING_KB then return nil end
+  return string.format("[console-guard] the console's Lua memory is %d MB above its level when the plugin started (%d kB now) and collecting did not bring it down: nothing but ma3_status runs. Stop the plugin and start it again.",
+    math.floor((kb - ctx.lua_kb_start) / 1024), kb)
+end
 function M.state() return S end
 
 local json = require("json")
 
-local function io_fs()
+local io_fs
+function M.io_fs() return io_fs() end   -- for tests of the real file access
+io_fs = function()
   return {
     read = function(path) local f = io.open(path, "r") if not f then return nil end local d = f:read("a") f:close() return d end,
     write = function(path, data) local f, err = io.open(path, "w") if not f then return nil, err end f:write(data) f:close() return true end,
     append = function(path, data) local f, err = io.open(path, "a") if not f then return nil, err end f:write(data) f:close() return true end,
+    -- Nothing below ever holds a whole file in Lua. A console shares its Lua memory with the desk's own
+    -- screens; a 7.5 MB export read whole and copied on its way into an answer took the console down
+    -- (2026-12-03). Big files are read a range at a time and copied a chunk at a time.
+    size = function(path) local f = io.open(path, "rb") if not f then return nil end local n = f:seek("end") f:close() return n end,
+    read_range = function(path, offset, n)
+      local f = io.open(path, "rb") if not f then return nil end
+      f:seek("set", offset) local d = f:read(n) f:close() return d or ""
+    end,
+    copy = function(src, dst, chunk)
+      local a = io.open(src, "rb") if not a then return nil, "could not read " .. tostring(src) end
+      local b, err = io.open(dst, "wb") if not b then a:close() return nil, err end
+      local total, since = 0, 0
+      while true do
+        local d = a:read(chunk or 262144)
+        if not d then break end
+        local okw, errw = b:write(d)
+        if not okw then a:close() b:close() return nil, errw end
+        total = total + #d
+        d = nil
+        -- every chunk read is garbage once written: collect every 2 MB, or a 15 MB show file leaves 15 MB behind
+        since = since + 1
+        if since >= 8 then since = 0; pcall(collectgarbage, "collect") end
+      end
+      a:close() b:close() return total
+    end,
   }
 end
 
@@ -181,6 +255,8 @@ local function start()
     started_at = deps.now(), request_count = 0, last_backup = nil, log = S.log, address = address,
     backups = S.settings.backups or {}, on_backup = function() persist() end, guard = S.guard,
     in_request = false, self_plugin = M.self_plugin(S.plugin_name, S.my_handle),
+    lua_kb = M.lua_kb, lua_kb_start = M.lua_kb(), lua_kb_peak = M.lua_kb(), lua_kb_floor = M.lua_kb(), collections = 0,
+    memory_refusal = M.memory_refusal,
   }
   local tools = {}
   generic.register(tools, c, S.ctx)
@@ -205,8 +281,18 @@ local function start()
     -- While a client request runs, Main refuses arguments that change the plugin's state: a command
     -- that reaches this plugin (Cmd is synchronous) must not switch Lua on or clear the quarantine.
     S.ctx.in_request = true
+    local kb_before = M.lua_kb()
     local ok_h, status, hdrs, body = pcall(S.dispatcher.handle, S.dispatcher, req, S.ctx)
     S.ctx.in_request = false
+    -- Memory: note what the request left behind and pay the collector for it right away, so garbage from
+    -- one answer is not still there when the next one is built. A big answer is logged with the numbers.
+    local kb_after = M.lua_kb()
+    if kb_after and S.ctx.lua_kb_peak and kb_after > S.ctx.lua_kb_peak then S.ctx.lua_kb_peak = kb_after end
+    local size = type(body) == "string" and #body or 0
+    if size > M.BIG_ANSWER and kb_before and kb_after then
+      S.log:add("big answer: %d bytes, Lua %d kB before, %d kB after", size, kb_before, kb_after)
+    end
+    S.gc_due = true     -- collected by the server loop once the answer has gone out (it is still in use here)
     if not ok_h then error(status, 0) end
     return status, hdrs, body
   end
@@ -228,6 +314,7 @@ local function start()
     while S.running do
       local okS, e = pcall(S.server.step, S.server)
       if not okS then S.log:add("server step error: %s", tostring(e)) end
+      if S.gc_due and S.server:idle() then S.gc_due = false; M.keep_memory() end
       coroutine.yield()
     end
   end, 0, 1)

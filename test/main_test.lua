@@ -289,3 +289,68 @@ h.describe("main start after a stall: the request in flight is quarantined, name
   h.eq(res2.isError, false, text2)
   t.Main(nil, "off")
 end)
+
+h.describe("the real file access reads a range, reports a size and copies in chunks", function()
+  local fs = main.io_fs()
+  local dir = "test/out"
+  os.execute('mkdir -p "' .. dir .. '"')
+  local a, b = dir .. "/range_a.bin", dir .. "/range_b.bin"
+  local data = string.rep("0123456789", 100000) .. "tail"      -- 1,000,004 bytes
+  h.truthy(fs.write(a, data))
+  h.eq(fs.size(a), #data); h.eq(fs.size(dir .. "/no_such_file"), nil)
+  h.eq(fs.read_range(a, 0, 10), "0123456789"); h.eq(fs.read_range(a, 999995, 100), "56789tail"); h.eq(fs.read_range(a, #data, 10), "")
+  h.eq(fs.read_range(dir .. "/no_such_file", 0, 10), nil)
+  h.eq(fs.copy(a, b, 4096), #data); h.eq(fs.read(b), data)
+  local n, err = fs.copy(dir .. "/no_such_file", b); h.eq(n, nil); h.truthy(err)
+  os.remove(a); os.remove(b)
+end)
+
+-- 2026-12-03, measured on the console with alpha.10: eight export pages left 16 MB of garbage and the
+-- console never collected it. The tests stop Lua's own collector to stand in for that console.
+h.describe("a console that never collects by itself: the plugin frees what its answers leave behind", function()
+  local t = setup("Console")
+  t.Main(nil, "")
+  t.files.files["/fake/temp/ma3_mcp_export.xml"] = string.rep('<Cue No="1"><Part><Fixture Id="101" Dimmer="55.5"/></Part></Cue>\n', 95000)   -- 6 MB
+  collectgarbage("collect")
+  local base = collectgarbage("count")
+  collectgarbage("stop")
+  local offset, pages, highest = 0, 0, 0
+  while offset do
+    t.fs.now = t.fs.now + 0.5                         -- a client paces its pages (the console takes 8 requests a second)
+    local res, text = call(t, "ma3_export", { address = "Sequence 12", offset = offset })
+    h.eq(res.isError, false, tostring(text):sub(1, 200))
+    offset = tonumber(text:match('"next_offset":(%d+)'))
+    pages = pages + 1
+    run_timer(t, 3)                                  -- the server loop turns once the answer is out
+    local now = collectgarbage("count") - base
+    if now > highest then highest = now end
+    if pages > 60 then break end
+  end
+  local left = collectgarbage("count") - base
+  collectgarbage("restart")
+  h.eq(pages, 24, "6 MB in 256 kB pages")
+  h.truthy(t.state.ctx.collections >= 8, "the plugin collected " .. tostring(t.state.ctx.collections) .. " times")
+  h.truthy(highest < 12000, string.format("memory never stood more than a few megabytes above the start: %d kB", math.floor(highest)))
+  h.truthy(left < 8000, string.format("and what is left at the end is small: %d kB", math.floor(left)))
+  h.truthy(t.state.ctx.last_collect and t.state.ctx.last_collect.to_kb < t.state.ctx.last_collect.from_kb, "a collection freed memory")
+  print(string.format("    24 pages of a 6 MB export, Lua's own collector off: %d collections, highest %d kB above the start, %d kB left", t.state.ctx.collections, math.floor(highest), math.floor(left)))
+  t.fs.now = t.fs.now + 2
+  local st, text = call(t, "ma3_status")
+  h.truthy(text:find('"collections":'), text); h.truthy(text:find('"last_collect":'), text); h.eq(st.isError, false)
+  t.Main(nil, "off")
+end)
+
+h.describe("a console whose Lua memory stays far above its start level runs nothing but ma3_status", function()
+  local t = setup("Console")
+  t.Main(nil, "")
+  t.state.ctx.lua_kb_start = t.state.ctx.lua_kb_start - main.CEILING_KB - 500000      -- as if far more than the ceiling had piled up and would not go
+  local res, text = call(t, "ma3_sequences", {})
+  h.eq(res.isError, true); h.truthy(text:find("^%[console%-guard%] the console's Lua memory is"), text)
+  local st = call(t, "ma3_status"); h.eq(st.isError, false, "status still answers")
+  t.Main(nil, "off")
+  local p = setup("onPC")
+  p.Main(nil, "")
+  p.state.ctx.lua_kb_start = p.state.ctx.lua_kb_start - main.CEILING_KB - 500000
+  local ok = call(p, "ma3_sequences", {}); h.eq(ok.isError, false, "onPC is not held")
+  p.Main(nil, "off")
+end)

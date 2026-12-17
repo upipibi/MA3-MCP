@@ -22,6 +22,9 @@ Evidence marks: **[D]** MA help · **[M]** MA's shipped Lua · **[O]** onPC · *
   go after the last X position) or Off (stored positions merged); Save Defaults / Load Defaults.
   Command: `Store Group n /Merge /GridMergeMode "Append X"` [M]; options `/Merge`, `/Overwrite`,
   `/Remove`.
+- **`Store Group <n> "<name>" /Overwrite` replaces an existing group's members and grid (proven
+  2026-12-01 on group 700, sent through onPC in the console's session)** [O, read back on the console]:
+  650 members became exactly the 730 planned, every grid position as sent, nothing merged.
 - Add fixtures: Edit + tap the group, select more, Update, OK; or Store + tap, Merge; or Edit Setting >
   Edit Content > select > Update.
 - Remove fixtures: Edit Content, `-` then the fixtures, Update; or Store + tap, Remove.

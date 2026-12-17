@@ -5,6 +5,7 @@ local M = {}
 
 M.STEM_LENGTH = 16
 M.KEEP = 5
+M.COPY_CHUNK = 262144
 
 local function entry_for(c, name)
   local ok, list = pcall(function() return c:dirlist(c:path("Showfiles"), "*.show") end)
@@ -26,10 +27,27 @@ local function wait_for_rewrite(c, ctx, name, before_time, before_size)
   end
 end
 
+-- A show file is copied a chunk at a time and never read whole: it is 15 MB and more, and on a console
+-- the Lua memory is shared with the desk's own screens (2026-12-03).
 local function io_fs()
   return {
-    read = function(path) local f = io.open(path, "rb") if not f then return nil end local d = f:read("a") f:close() return d end,
-    write = function(path, data) local f, err = io.open(path, "wb") if not f then return nil, err end f:write(data) f:close() return true end,
+    copy = function(src, dst, chunk)
+      local a = io.open(src, "rb") if not a then return nil, "could not read " .. tostring(src) end
+      local b, err = io.open(dst, "wb") if not b then a:close() return nil, err end
+      local total, since = 0, 0
+      while true do
+        local d = a:read(chunk or 262144)
+        if not d then break end
+        local okw, errw = b:write(d)
+        if not okw then a:close() b:close() return nil, errw end
+        total = total + #d
+        d = nil
+        -- every chunk read is garbage once written: collect every 2 MB, or a 15 MB show file leaves 15 MB behind
+        since = since + 1
+        if since >= 8 then since = 0; pcall(collectgarbage, "collect") end
+      end
+      a:close() b:close() return total
+    end,
   }
 end
 
@@ -55,15 +73,14 @@ function M.register(tools, c, ctx)
         return nil, "the show file was not rewritten within the time budget; check the console (a dialog may be open) before retrying"
       end
       local dir = c:path("Showfiles")
-      local data = fs.read(dir .. "/" .. show .. ".show")
-      if not data then return nil, "copy failed: could not read " .. show .. ".show" end
-      local ok, err = fs.write(dir .. "/" .. backup .. ".show", data)
-      if not ok then return nil, "copy failed: " .. tostring(err) end
+      -- copied a chunk at a time: a show file is 15 MB and more, and must never sit in Lua whole
+      local bytes, err = fs.copy(dir .. "/" .. show .. ".show", dir .. "/" .. backup .. ".show", M.COPY_CHUNK)
+      if not bytes then return nil, "copy failed: " .. tostring(err) end
       table.insert(ctx.backups, 1, backup)
       while #ctx.backups > M.KEEP do table.remove(ctx.backups) end
       ctx.last_backup = backup
       if ctx.on_backup then pcall(ctx.on_backup, backup) end
-      return { backup = backup, current = show, stem = stem, bytes = #data }
+      return { backup = backup, current = show, stem = stem, bytes = bytes }
     end,
   }
 

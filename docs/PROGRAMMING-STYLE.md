@@ -331,3 +331,76 @@ the current show only.
 = rising, often with the tilt move. `All In`, `Hits` = the peak. `(hold)` cues named for plain
 sections keep the band and operator in step. He names the cue for what the band does, so an old cue
 list of the same song carries the energy map of that song even though its values do not carry over.
+
+## What he changed in the songs the MCP programmed (read 2026-11-29)
+
+The four Nov 29 songs (Sequences 10-13) were built 2026-11-21 as status copies of his own cues
+(`docs/jobs/2026-11-21-nov29-songs/`). He edited them during the week; Aaron, 2026-11-29: "I made changes
+to the songs you programmed, learn from those changes". Compared with `tools/song_diff.py` (my build
+against a fresh export). **Read so far:** every value of Thank The Lord; cue lists, fades and triggers
+of all four. The values of Sequences 11-13 are not read yet (the console could not answer a 10 MB
+export; `docs/GAPS.md` row 47), so the rules below about looks rest on one song.
+
+**The cue list follows the band, pass by pass**
+
+- **One cue per item of the Planning Center sequence, every pass.** I had folded repeats (King of
+  Kings: two `Vamp` cues for PCO's `Vamp x4`). He made it four vamps, two bridges, two tags, five
+  refrains: exactly PCO's list. Do not merge repeats, even when the look does not change.
+- **Repeats are added as decimal cues behind the first pass** (`20`, `20.2`, `20.4`, `20.6` for the
+  four vamps; `23.2`, `25.2`, `31.2`), which is his sub-step numbering from older shows. When a list
+  is rebuilt from scratch he numbers it whole (Manger to the Cross, 1-24).
+- **He adds what the band plays and PCO does not list.** Manger to the Cross went from 18 to 24 cues:
+  a `Turnaround` after each of the first two verses, a second `Instrumental`, `Bridge 1` four times
+  (the last named `Bridge 1 / Last Time`), `Bridge 2` twice, a `Vamp` before the last chorus. PCO has
+  `B1 x2, B2 x2` and no turnarounds. That knowledge comes from rehearsal: expect it, leave room.
+- **Energy words only where he knows the band does it.** In the half of King of Kings where I
+  invented the arc (`Vamp / Build`, `Bridge / All In`, `Tag / Breakdown`, `Refrain / Angels`,
+  `Refrain / All In`) he renamed every cue to the plain section name. A word like `All In` in a cue
+  name is a statement about the band; without an earlier cue list of his, name the section only.
+- **`-> Follows` is not a fixture of every song.** He deleted cue 2 `-> Follows` of Thank The Lord
+  (the ERAs now stay dark through the intro and first come up at the first chorus) and the
+  `-> Follows` after `Verse 4 / All In` in King of Kings. He kept it in the other places. A follow cue
+  is there for a reason in that song (a second move after the first lands), not by habit.
+
+**Fades he changed**
+
+- `Build` in King of Kings 2 s to 4 s; `Chorus / Breakdown` in Manger 4 s to 6 s (a breakdown settles
+  slowly); `Pre Chorus` and the second `Verse` in Manger 2 s to 4 s; the 12 s `Bridge 2 / Build` in
+  Manger is gone with the build itself (2 s). This Is Our God: no timing change at all.
+
+**Looks (Thank The Lord; 201 BPM, built from `Praise`)**
+
+- **Most of it stood.** 10 of 24 cues are untouched, and in the others he changed one family at a
+  time. The donor-copy method gives a usable base; his edits are trims, not a rebuild.
+- **`Start` stores the whole rig clean, with nothing moving.** My cue 1 carried Praise's Tornado tilt
+  phaser and dimmer phaser into the start, and stored only the 12 Tornado bars Praise had touched. He
+  stored all 24 bars in full (every level: bar, both arrays, yokes, pixels), at `Curtain Home`, array
+  dimmers at 0. He did the same at the last `Chorus / Hits`. A status copy holds only what its source
+  song touched: after copying, check each family is stored whole in cue 1.
+- **The stage PARs (611-618) are not a default part of a chorus.** The copied look held them at 51 %.
+  He took them to 0 at the first `Chorus / Hits` and at the build, and made them a slow two-step pulse
+  (27-0, each PAR at its own phase) at the second `Chorus / Hits`: the same section comes back bigger
+  the second time.
+- **Repeated sections alternate instead of holding.** My `Bridge 2` and second `Bridge 1` were empty
+  holds. He stored the stage R1s solid at 100 in `Bridge 2` and back on their dimmer phaser in
+  `Bridge 1`: a small change on each pass, one family, nothing else.
+- **A build is a phaser that grows, not a level.** At `Bridge 2 / Build` the ERAs went from static 100
+  to the three-step dimmer phaser (the build marker already noted above for PARs), and the R1 move I
+  had copied in was removed so their position tracks: no position change at this build.
+- **`Kick` did not mean ERAs.** At `Bridge 1 / Kick` he switched the ERA four-step pulse off (0).
+- **Phaser travel is trimmed to the room.** The Tornado tilt phaser at `All In` and the last chorus
+  went from -26..-55 to -26..-42: same phaser, shorter swing.
+- He also refocused the key light (preset `Worship`: six Fuze Profile tilts by up to 3 degrees). That
+  is the preset, not a cue edit; every song follows it. The diff tool reports preset edits apart.
+
+**For the next song I program**
+
+1. Cue list = PCO sequence, one cue per pass, no merging; plain section names unless his own earlier
+   cue list of that song gives the energy word.
+2. Cue 1 stores every family whole and still; movement and phasers start where the song lifts.
+3. No `-> Follows` unless the look needs a second step right after a cue.
+4. Repeats of a section get a one-family alternation, not an empty hold, when the section is big
+   (bridge, chorus); verses and turnarounds stay holds.
+5. Builds: three-step dimmer phaser on the family that carries the build; positions hold.
+6. Leave the stage PARs out of a look unless the cue is a peak, and bring them in as a pulse.
+

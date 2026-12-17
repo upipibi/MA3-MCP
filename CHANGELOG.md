@@ -1,5 +1,52 @@
 # Changelog
 
+## 0.2.0-alpha.11 (2026-12-03): the plugin collects its own garbage
+
+alpha.10 ran on a grandMA3 light for a few minutes and showed the rest of the cause. Its Lua memory
+stood at 8.5 MB when the plugin started. Eight 256 kB export pages took it to 26.5 MB, about 2 MB a
+page, and half a minute later it was still 26.5 MB; ten minutes later it was back at 9.4 MB. **The
+console collects the plugin's garbage late**, far too late for a run of big reads. The client stopped
+there (`tools/ma3_export.py` watches the number). On alpha.9 the same reads had no limit and were many
+times larger: they outran the collector until the console went down.
+
+- **After an answer has gone out, the plugin runs a full collection** once 2 MB has piled up since the
+  last one, and notes what it freed and how long it took (`ma3_status`: `collections`,
+  `last_collect {from_kb, to_kb, ms}`; the log has a line for each collection that freed 1 MB or took
+  20 ms). In the tests, with Lua's own collector switched off: 24 pages of a 6 MB export, the memory
+  never more than 2.8 MB above its start.
+- **Seatbelt:** if the memory stands 64 MB above its level at plugin start even after a collection, a
+  console runs nothing but `ma3_status` and says so.
+- **Run on a grandMA3 light the same day:** ten songs read in full through `tools/ma3_export.py`
+  (61 MB of exports, 302 requests). The Lua memory stayed between 8.3 and 10.4 MB; 209 collections,
+  3 to 5 ms each. 3,829 tests on Lua 5.5 and 5.4.
+
+## 0.2.0-alpha.10 (2026-12-03): a read never costs the console more than a page of memory
+
+On 2026-12-03 a grandMA3 light went down while a client read song exports through alpha.9. An export
+was read whole into Lua (7.5 MB), stripped (a copy), cut, and then copied about a dozen times more on
+its way into the answer: once for every level of JSON it was nested in, twice over. A console shares
+its Lua memory with its own screens. The first sign was an HTTP 500 with `not enough memory`; six
+exports later the console stopped. The cause is not proven by a crash log; the memory path is.
+
+- **`ma3_export` reads one page straight from the file** (`seek`, `read`): 256 kB on a console (512 kB
+  at most), 2 MB on onPC (8 MB at most), whatever `max_bytes` asks. The file is never in Lua whole.
+  A paged export is returned as it is on disk (`stripped: false`); `tools/ma3_export.py` asks for the
+  pages, joins and strips them on the client and watches the station's memory while it reads.
+- **A long answer text is spliced into the reply with one copy** instead of one copy per nesting level.
+  Measured in the tests on Lua 5.5: one 256 kB page of a 12 MB export allocates 1.5 MB in all.
+- **A console never sends an answer over 1.5 MB.** A tool whose answer is larger gets `[console-guard]
+  the answer ... is over the console's limit` before the answer is wrapped.
+- **`ma3_backup` copies the show file a chunk at a time.** It used to read the whole show file (15 MB)
+  into Lua and write it back.
+- **`ma3_programmer {values:true}`** reads at most the first 200 kB of a part's export.
+- **`ma3_status` reports the Lua memory**: `lua_kb`, `lua_kb_start`, `lua_kb_peak`. An answer over
+  200 kB is logged with the memory before and after, and each request pays the collector for what it
+  allocated.
+- `tools/mcp_call.py`: an HTTP 5xx from the console, or a connection it drops in mid-answer, sets a
+  hold file; no later call reaches the console until a person removes it.
+- Not in this build: a memory ceiling the plugin enforces by itself. The numbers a console shows in
+  `ma3_status` come first. 3,793 tests on Lua 5.5 and 5.4. Not yet run on a console or on onPC.
+
 ## 0.2.0-alpha.9 (2026-11-22)
 
 - **`Geometry` is refused anywhere in an address**, not only as its first word, and in the shortened

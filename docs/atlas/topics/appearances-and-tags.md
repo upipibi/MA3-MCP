@@ -36,6 +36,12 @@ Evidence marks: **[D]** MA help · **[M]** MA's shipped Lua · **[O]** onPC · *
   Protect does not protect against tag kills; Flash, Temp, Swap and Black do not permanently switch
   others off. The Off menu's Trigger column shows the tag that started a playback.
 
+- **A tag as a filter for a command**: objects can be an `If` filter (release notes 2.2:
+  `Label Group Thru If Appearance 20`; 2.3: `Delete Sequence X If Tag 1`) [D]. Proven with a property
+  write: `Set Timecode 1 Thru Property "TCSlot" 2 If Tag "backup"` changes only the tagged shows [C
+  2026-12-17]. The `If` part goes at the end; before `Property` the command answers OK and does
+  nothing [C]. A tagged object reads `TAGS` = `<name>:0` [C].
+
 ## Traps
 
 - A tag with Forward Commands turns one command into many playbacks: reading tags is safe, sending

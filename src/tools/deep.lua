@@ -17,6 +17,12 @@ local function child_of_class(h, class)
 end
 
 -- Removes every <Tag ...>...</Tag> block (nesting-aware) and self-closing <Tag .../> from xml.
+-- Page sizes of ma3_export on a console (bytes): the default and the most a client may ask for.
+M.CONSOLE_EXPORT_PAGE = 262144   -- bytes of an export one console answer carries
+M.CONSOLE_EXPORT_MAX = 524288    -- and the most a caller can ask for there
+M.EXPORT_PAGE = 2000000          -- the same two numbers on onPC
+M.EXPORT_MAX = 8000000
+
 function M.strip_blocks(xml, tag)
   local open_pat, close_tag = "<" .. tag, "</" .. tag .. ">"
   local out, pos, removed = {}, 1, 0
@@ -183,35 +189,62 @@ function M.register(tools, c, ctx, deps)
   }
 
   tools.ma3_export = {
-    description = "Export one object (a sequence, preset, group, macro, page ...) to XML in the console's temp folder and return the XML text. This is the only way to read the values inside cues: fixtures, attributes, presets used (by name), per-fixture timing. By default the embedded copies of referenced presets/appearances (<DependencyExport> blocks, often most of the file) are stripped; {strip_dependencies:false} keeps them. {max_bytes} (default 8000000) truncates with truncated=true. Refuses Page/Executor ranges. Writes a scratch file; changes nothing in the show.",
-    inputSchema = { type = "object", required = { "address" }, properties = { address = { type = "string" }, max_bytes = { type = "integer" }, strip_dependencies = { type = "boolean" } } },
+    description = "Export one object (a sequence, preset, group, macro, page ...) to XML in the console's temp folder and return the XML text. This is the only way to read the values inside cues: fixtures, attributes, presets used (by name), per-fixture timing. The answer comes in pages read straight from the file, so its size never depends on the object's size: {max_bytes} is the page size (default 2000000, at most 8000000; on a console 262144, at most 524288). When truncated=true the answer carries next_offset: call again with {offset: next_offset} (same address) until it is absent, and join the xml pieces (tools/ma3_export.py does this). Later pages read the file of the first call. An export that fits one page has its embedded copies of referenced presets/appearances (<DependencyExport> blocks) stripped unless {strip_dependencies:false}; a paged export is returned as it is on disk (stripped=false): strip after joining. Refuses Page/Executor ranges. Writes a scratch file; changes nothing in the show.",
+    inputSchema = { type = "object", required = { "address" }, properties = { address = { type = "string" }, max_bytes = { type = "integer" }, offset = { type = "integer" }, strip_dependencies = { type = "boolean" } } },
     handler = function(args)
       args = args or {}
       c:start_slice()
       local h, err = resolve(c, args.address)
       if not h then return nil, err end
       local fs = deps.fs
-      if not fs or not fs.read then return nil, "no filesystem access in this build" end
+      if not fs or not fs.size or not fs.read_range then return nil, "no ranged file access in this build" end
       local dir = c:path("Temp")
       local stem = "ma3_mcp_export"
-      local ok, res = pcall(function() return h:Export(dir, stem .. ".xml") end)
-      if not ok then return nil, "export failed: " .. tostring(res) end
-      if res == false then return nil, "the console refused the export of " .. h:ToAddr() end
-      local data, path
-      for _, cand in ipairs({ dir .. "/" .. stem .. ".xml", dir .. "/" .. stem .. ".xml.xml", dir .. "/" .. stem }) do
-        data = fs.read(cand)
-        if data then path = cand break end
+      local offset = math.max(0, math.floor(num(args.offset) or 0))
+      local addr = h:ToAddr()
+      if offset > 0 then
+        -- a later page: the scratch file must still be this object's export
+        if M.last_export ~= addr then return nil, "no export of " .. addr .. " to continue: read it from offset 0 first" end
+      else
+        M.last_export = nil
+        local ok, res = pcall(function() return h:Export(dir, stem .. ".xml") end)
+        if not ok then return nil, "export failed: " .. tostring(res) end
+        if res == false then return nil, "the console refused the export of " .. addr end
       end
-      if not data then return nil, "export reported success but no file appeared in " .. dir end
-      local raw_bytes, stripped = #data, 0
-      if args.strip_dependencies ~= false then
-        data, stripped = M.strip_blocks(data, "DependencyExport")
+      local size, path
+      for _, cand in ipairs({ dir .. "/" .. stem .. ".xml", dir .. "/" .. stem .. ".xml.xml", dir .. "/" .. stem }) do
+        size = fs.size(cand)
+        if size then path = cand break end
+      end
+      if not size then return nil, "export reported success but no file appeared in " .. dir end
+      M.last_export = addr
+      if offset > size then return nil, "offset " .. offset .. " is past the end of the export (" .. size .. " bytes)" end
+      -- The console went down on 2026-12-03 after exports of 2.4 to 7.5 MB were read whole into Lua and
+      -- copied on their way into the answer. So the file is never read whole: one page is read from its
+      -- place in the file, and on a console a page is small whatever the caller asks.
+      local on_console = c:host_type() ~= "onPC"
+      local cap = math.max(1024, math.floor(num(args.max_bytes) or (on_console and M.CONSOLE_EXPORT_PAGE or M.EXPORT_PAGE)))
+      local limit = on_console and M.CONSOLE_EXPORT_MAX or M.EXPORT_MAX
+      if cap > limit then cap = limit end
+      local data = fs.read_range(path, offset, cap + 4) or ""     -- 4 bytes more, to see where a character ends
+      local stop = math.min(#data, cap)
+      while stop < #data and stop > 0 do                          -- never end a page inside a multi-byte character
+        local b = data:byte(stop + 1)
+        if b >= 0x80 and b < 0xC0 then stop = stop - 1 else break end
+      end
+      local truncated = offset + stop < size
+      local whole = offset == 0 and not truncated
+      local xml = stop < #data and data:sub(1, stop) or data
+      data = nil
+      local bytes, stripped = size, 0
+      if whole and args.strip_dependencies ~= false then
+        xml, stripped = M.strip_blocks(xml, "DependencyExport")
+        bytes = #xml
         c:yield()
       end
-      local cap = math.max(1024, math.floor(num(args.max_bytes) or 8000000))
-      local truncated = #data > cap
-      return { address = h:ToAddr(), class = h:GetClass(), name = name_of(h), path = path, bytes = #data, raw_bytes = raw_bytes,
-        stripped_bytes = stripped, truncated = truncated, xml = truncated and data:sub(1, cap) or data }
+      return { address = addr, class = h:GetClass(), name = name_of(h), path = path, bytes = bytes, raw_bytes = size,
+        stripped_bytes = stripped, stripped = whole and args.strip_dependencies ~= false, truncated = truncated,
+        offset = offset, next_offset = truncated and (offset + stop) or nil, xml = xml }
     end,
   }
 end

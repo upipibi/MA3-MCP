@@ -1,0 +1,228 @@
+{
+ "group": 510,
+ "name": "Yoke Sections Middle",
+ "source": 506,
+ "members": [
+  {
+   "id": "1101.2.3",
+   "sf_index": 2173,
+   "x": 0,
+   "y": 0,
+   "from_x": 2
+  },
+  {
+   "id": "1102.2.3",
+   "sf_index": 2226,
+   "x": 1,
+   "y": 0,
+   "from_x": 7
+  },
+  {
+   "id": "1103.2.3",
+   "sf_index": 2279,
+   "x": 2,
+   "y": 0,
+   "from_x": 12
+  },
+  {
+   "id": "1104.2.3",
+   "sf_index": 2332,
+   "x": 3,
+   "y": 0,
+   "from_x": 17
+  },
+  {
+   "id": "1105.2.3",
+   "sf_index": 2597,
+   "x": 4,
+   "y": 0,
+   "from_x": 22
+  },
+  {
+   "id": "1106.2.3",
+   "sf_index": 2385,
+   "x": 5,
+   "y": 0,
+   "from_x": 27
+  },
+  {
+   "id": "1107.2.3",
+   "sf_index": 2438,
+   "x": 6,
+   "y": 0,
+   "from_x": 32
+  },
+  {
+   "id": "1108.2.3",
+   "sf_index": 2491,
+   "x": 7,
+   "y": 0,
+   "from_x": 37
+  },
+  {
+   "id": "1109.2.3",
+   "sf_index": 2544,
+   "x": 8,
+   "y": 0,
+   "from_x": 42
+  },
+  {
+   "id": "1110.2.3",
+   "sf_index": 3233,
+   "x": 9,
+   "y": 0,
+   "from_x": 47
+  },
+  {
+   "id": "1111.2.3",
+   "sf_index": 2650,
+   "x": 10,
+   "y": 0,
+   "from_x": 52
+  },
+  {
+   "id": "1112.2.3",
+   "sf_index": 2703,
+   "x": 11,
+   "y": 0,
+   "from_x": 57
+  },
+  {
+   "id": "1113.2.3",
+   "sf_index": 2756,
+   "x": 12,
+   "y": 0,
+   "from_x": 62
+  },
+  {
+   "id": "1114.2.3",
+   "sf_index": 2809,
+   "x": 13,
+   "y": 0,
+   "from_x": 67
+  },
+  {
+   "id": "1115.2.3",
+   "sf_index": 2862,
+   "x": 14,
+   "y": 0,
+   "from_x": 72
+  },
+  {
+   "id": "1116.2.3",
+   "sf_index": 3074,
+   "x": 15,
+   "y": 0,
+   "from_x": 77
+  },
+  {
+   "id": "1117.2.3",
+   "sf_index": 2915,
+   "x": 16,
+   "y": 0,
+   "from_x": 82
+  },
+  {
+   "id": "1118.2.3",
+   "sf_index": 2968,
+   "x": 17,
+   "y": 0,
+   "from_x": 87
+  },
+  {
+   "id": "1119.2.3",
+   "sf_index": 3021,
+   "x": 18,
+   "y": 0,
+   "from_x": 92
+  },
+  {
+   "id": "1120.2.3",
+   "sf_index": 3286,
+   "x": 19,
+   "y": 0,
+   "from_x": 97
+  },
+  {
+   "id": "1121.2.3",
+   "sf_index": 3127,
+   "x": 20,
+   "y": 0,
+   "from_x": 102
+  },
+  {
+   "id": "1122.2.3",
+   "sf_index": 3180,
+   "x": 21,
+   "y": 0,
+   "from_x": 107
+  },
+  {
+   "id": "1123.2.3",
+   "sf_index": 3339,
+   "x": 22,
+   "y": 0,
+   "from_x": 112
+  },
+  {
+   "id": "1124.2.3",
+   "sf_index": 3392,
+   "x": 23,
+   "y": 0,
+   "from_x": 117
+  }
+ ],
+ "commands": [
+  "ClearSelection",
+  "Grid 0/0",
+  "Fixture 1101.2.3",
+  "Grid 1/0",
+  "Fixture 1102.2.3",
+  "Grid 2/0",
+  "Fixture 1103.2.3",
+  "Grid 3/0",
+  "Fixture 1104.2.3",
+  "Grid 4/0",
+  "Fixture 1105.2.3",
+  "Grid 5/0",
+  "Fixture 1106.2.3",
+  "Grid 6/0",
+  "Fixture 1107.2.3",
+  "Grid 7/0",
+  "Fixture 1108.2.3",
+  "Grid 8/0",
+  "Fixture 1109.2.3",
+  "Grid 9/0",
+  "Fixture 1110.2.3",
+  "Grid 10/0",
+  "Fixture 1111.2.3",
+  "Grid 11/0",
+  "Fixture 1112.2.3",
+  "Grid 12/0",
+  "Fixture 1113.2.3",
+  "Grid 13/0",
+  "Fixture 1114.2.3",
+  "Grid 14/0",
+  "Fixture 1115.2.3",
+  "Grid 15/0",
+  "Fixture 1116.2.3",
+  "Grid 16/0",
+  "Fixture 1117.2.3",
+  "Grid 17/0",
+  "Fixture 1118.2.3",
+  "Grid 18/0",
+  "Fixture 1119.2.3",
+  "Grid 19/0",
+  "Fixture 1120.2.3",
+  "Grid 20/0",
+  "Fixture 1121.2.3",
+  "Grid 21/0",
+  "Fixture 1122.2.3",
+  "Grid 22/0",
+  "Fixture 1123.2.3",
+  "Grid 23/0",
+  "Fixture 1124.2.3",
+  "Store Group 510 \"Yoke Sections Middle\"",
+  "ClearSelection"
+ ]
+}

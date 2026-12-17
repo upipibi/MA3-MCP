@@ -35,7 +35,7 @@ Evidence marks used on every page: **[D]** MA help · **[M]** MA's own Lua shipp
 | Cues, sequences, tracking, cue timing, MIB, playback commands | `docs/atlas/topics/cues-and-sequences.md` |
 | DMX curves, Parameter List, curve import from a stick | `docs/atlas/topics/dmx-curves.md` |
 | Executors, pages, handles, executor configurations, fader functions | `docs/atlas/topics/executors-and-pages.md` |
-| Timecode shows, slots, events, offsets, external timecode | `docs/atlas/topics/timecode.md` |
+| Timecode shows, slots, events, offsets, external timecode; moving shows to another slot by tag | `docs/atlas/topics/timecode.md` |
 | Patch, IDs, addresses, multipatch, MVR, live patch, DMX sheet and tester, universes, stages, 3D, attributes | `docs/atlas/topics/patch.md` |
 | Presets: modes, pools, embedded, recipe, MAgic, recast, extract, update | `docs/atlas/topics/presets.md` |
 | Groups, selection grid by command, group masters | `docs/atlas/topics/groups.md` |
@@ -51,7 +51,8 @@ Evidence marks used on every page: **[D]** MA help · **[M]** MA's own Lua shipp
 | Worlds and filters: access, rules, static vs dynamic, where they attach | `docs/atlas/topics/worlds-and-filters.md` |
 | Selecting fixtures, selection grid commands, fixture sheet, programmer, blind, align, clone | `docs/atlas/topics/operate-fixtures.md` |
 | XYZ, MArker fixtures, PSN tracking | `docs/atlas/topics/xyz.md` |
-| Appearances, tags (Kill Instant / Delayed, Forward Commands) | `docs/atlas/topics/appearances-and-tags.md` |
+| Lights that follow a tracked MArker land off; calibrating lights to PSN / OpenFollow | skill `ma3-tracking-calibration`, `tools/track_cal.py` |
+| Appearances, tags (Kill Instant / Delayed, Forward Commands, `If Tag` as a command filter) | `docs/atlas/topics/appearances-and-tags.md` |
 | Agenda, timers, quickeys | `docs/atlas/topics/agenda-timers-quickeys.md` |
 | Preview mode, sound input, sounds pool | `docs/atlas/topics/preview-and-sound.md` |
 | Shapes, random generators, bitmaps (media mapped to fixtures) | `docs/atlas/topics/shapes-generators-bitmaps.md` |

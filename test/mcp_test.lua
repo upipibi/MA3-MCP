@@ -67,3 +67,22 @@ h.describe("mcp never encodes an empty object as an array", function()
   local r = json.decode(body)
   h.eq(r.result.content[1].text, "{}", "an empty tool result is an empty object")
 end)
+
+h.describe("a long answer text is spliced into the envelope and decodes to the same text", function()
+  local json = require("json")
+  local long = string.rep('<Cue Name="a \\ b"\t/>\n', 2000)     -- quotes, backslashes, tabs, newlines; over SPLICE_FROM
+  local d = mcp.new({ server_name = "t", server_version = "t", instructions = "", tools = {
+    t_long = { description = "", inputSchema = { type = "object" }, handler = function() return { xml = long, n = 3 } end },
+    t_short = { description = "", inputSchema = { type = "object" }, handler = function() return { xml = "short", n = 3 } end } } })
+  for _, name in ipairs({ "t_long", "t_short" }) do
+    local status, headers, out = d:handle({ method = "POST", path = "/mcp", headers = {},
+      body = json.encode({ jsonrpc = "2.0", id = 7, method = "tools/call", params = { name = name, arguments = {} } }) }, {})
+    h.eq(status, 200); h.truthy(headers["Content-Type"]:find("application/json"))
+    local msg = json.decode(out)
+    h.eq(msg.id, 7); h.eq(msg.jsonrpc, "2.0"); h.eq(msg.result.isError, false); h.eq(#msg.result.content, 1); h.eq(msg.result.content[1].type, "text")
+    local inner = json.decode(msg.result.content[1].text)
+    h.eq(inner.xml, name == "t_long" and long or "short"); h.eq(inner.n, 3)
+    h.eq(out:find("@@ma3-mcp-answer-text@@", 1, true), nil, "no marker left in the answer")
+  end
+  h.truthy(#long > mcp.SPLICE_FROM)
+end)

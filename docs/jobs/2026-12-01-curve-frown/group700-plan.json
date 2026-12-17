@@ -1,0 +1,5850 @@
+{
+"count": 730,
+"grid": [
+180,
+26
+],
+"clashes": 0,
+"members": [
+{
+"fid": 20672,
+"ladder": "Ladder 14",
+"led": 8,
+"x": 72,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20671,
+"ladder": "Ladder 14",
+"led": 7,
+"x": 73,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20670,
+"ladder": "Ladder 14",
+"led": 6,
+"x": 74,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20669,
+"ladder": "Ladder 14",
+"led": 5,
+"x": 75,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20668,
+"ladder": "Ladder 14",
+"led": 4,
+"x": 76,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20667,
+"ladder": "Ladder 14",
+"led": 3,
+"x": 77,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20666,
+"ladder": "Ladder 14",
+"led": 2,
+"x": 78,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20665,
+"ladder": "Ladder 14",
+"led": 1,
+"x": 79,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20410,
+"ladder": "Ladder 9",
+"led": 1,
+"x": 80,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20411,
+"ladder": "Ladder 9",
+"led": 2,
+"x": 81,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20412,
+"ladder": "Ladder 9",
+"led": 3,
+"x": 82,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20413,
+"ladder": "Ladder 9",
+"led": 4,
+"x": 83,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20414,
+"ladder": "Ladder 9",
+"led": 5,
+"x": 84,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20415,
+"ladder": "Ladder 9",
+"led": 6,
+"x": 85,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20416,
+"ladder": "Ladder 9",
+"led": 7,
+"x": 86,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20417,
+"ladder": "Ladder 9",
+"led": 8,
+"x": 87,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20418,
+"ladder": "Ladder 9",
+"led": 9,
+"x": 88,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20419,
+"ladder": "Ladder 9",
+"led": 10,
+"x": 89,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20420,
+"ladder": "Ladder 9",
+"led": 11,
+"x": 90,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20421,
+"ladder": "Ladder 9",
+"led": 12,
+"x": 91,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20422,
+"ladder": "Ladder 9",
+"led": 13,
+"x": 92,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20423,
+"ladder": "Ladder 9",
+"led": 14,
+"x": 93,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20424,
+"ladder": "Ladder 9",
+"led": 15,
+"x": 94,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20425,
+"ladder": "Ladder 9",
+"led": 16,
+"x": 95,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20426,
+"ladder": "Ladder 9",
+"led": 17,
+"x": 96,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20427,
+"ladder": "Ladder 9",
+"led": 18,
+"x": 97,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20428,
+"ladder": "Ladder 9",
+"led": 19,
+"x": 98,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20429,
+"ladder": "Ladder 9",
+"led": 20,
+"x": 99,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20430,
+"ladder": "Ladder 9",
+"led": 21,
+"x": 100,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20431,
+"ladder": "Ladder 9",
+"led": 22,
+"x": 101,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20432,
+"ladder": "Ladder 9",
+"led": 23,
+"x": 102,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20433,
+"ladder": "Ladder 9",
+"led": 24,
+"x": 103,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20434,
+"ladder": "Ladder 9",
+"led": 25,
+"x": 104,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20435,
+"ladder": "Ladder 9",
+"led": 26,
+"x": 105,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20436,
+"ladder": "Ladder 9",
+"led": 27,
+"x": 106,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20437,
+"ladder": "Ladder 9",
+"led": 28,
+"x": 107,
+"y": 0,
+"part": "curve"
+},
+{
+"fid": 20686,
+"ladder": "Ladder 14",
+"led": 22,
+"x": 58,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20685,
+"ladder": "Ladder 14",
+"led": 21,
+"x": 59,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20684,
+"ladder": "Ladder 14",
+"led": 20,
+"x": 60,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20683,
+"ladder": "Ladder 14",
+"led": 19,
+"x": 61,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20682,
+"ladder": "Ladder 14",
+"led": 18,
+"x": 62,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20681,
+"ladder": "Ladder 14",
+"led": 17,
+"x": 63,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20680,
+"ladder": "Ladder 14",
+"led": 16,
+"x": 64,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20679,
+"ladder": "Ladder 14",
+"led": 15,
+"x": 65,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20678,
+"ladder": "Ladder 14",
+"led": 14,
+"x": 66,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20677,
+"ladder": "Ladder 14",
+"led": 13,
+"x": 67,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20676,
+"ladder": "Ladder 14",
+"led": 12,
+"x": 68,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20675,
+"ladder": "Ladder 14",
+"led": 11,
+"x": 69,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20674,
+"ladder": "Ladder 14",
+"led": 10,
+"x": 70,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20673,
+"ladder": "Ladder 14",
+"led": 9,
+"x": 71,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20438,
+"ladder": "Ladder 9",
+"led": 29,
+"x": 108,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20439,
+"ladder": "Ladder 9",
+"led": 30,
+"x": 109,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20440,
+"ladder": "Ladder 9",
+"led": 31,
+"x": 110,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20441,
+"ladder": "Ladder 9",
+"led": 32,
+"x": 111,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20442,
+"ladder": "Ladder 9",
+"led": 33,
+"x": 112,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20443,
+"ladder": "Ladder 9",
+"led": 34,
+"x": 113,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20444,
+"ladder": "Ladder 9",
+"led": 35,
+"x": 114,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20445,
+"ladder": "Ladder 9",
+"led": 36,
+"x": 115,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20446,
+"ladder": "Ladder 9",
+"led": 37,
+"x": 116,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20447,
+"ladder": "Ladder 9",
+"led": 38,
+"x": 117,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20448,
+"ladder": "Ladder 9",
+"led": 39,
+"x": 118,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20449,
+"ladder": "Ladder 9",
+"led": 40,
+"x": 119,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20450,
+"ladder": "Ladder 9",
+"led": 41,
+"x": 120,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20451,
+"ladder": "Ladder 9",
+"led": 42,
+"x": 121,
+"y": 1,
+"part": "curve"
+},
+{
+"fid": 20695,
+"ladder": "Ladder 14",
+"led": 31,
+"x": 49,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20694,
+"ladder": "Ladder 14",
+"led": 30,
+"x": 50,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20693,
+"ladder": "Ladder 14",
+"led": 29,
+"x": 51,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20692,
+"ladder": "Ladder 14",
+"led": 28,
+"x": 52,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20691,
+"ladder": "Ladder 14",
+"led": 27,
+"x": 53,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20690,
+"ladder": "Ladder 14",
+"led": 26,
+"x": 54,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20689,
+"ladder": "Ladder 14",
+"led": 25,
+"x": 55,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20688,
+"ladder": "Ladder 14",
+"led": 24,
+"x": 56,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20687,
+"ladder": "Ladder 14",
+"led": 23,
+"x": 57,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20452,
+"ladder": "Ladder 9",
+"led": 43,
+"x": 122,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20453,
+"ladder": "Ladder 9",
+"led": 44,
+"x": 123,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20454,
+"ladder": "Ladder 9",
+"led": 45,
+"x": 124,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20455,
+"ladder": "Ladder 9",
+"led": 46,
+"x": 125,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20456,
+"ladder": "Ladder 9",
+"led": 47,
+"x": 126,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20457,
+"ladder": "Ladder 9",
+"led": 48,
+"x": 127,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20458,
+"ladder": "Ladder 9",
+"led": 49,
+"x": 128,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20459,
+"ladder": "Ladder 9",
+"led": 50,
+"x": 129,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20461,
+"ladder": "Ladder 10",
+"led": 1,
+"x": 130,
+"y": 2,
+"part": "curve"
+},
+{
+"fid": 20702,
+"ladder": "Ladder 14",
+"led": 38,
+"x": 42,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20701,
+"ladder": "Ladder 14",
+"led": 37,
+"x": 43,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20700,
+"ladder": "Ladder 14",
+"led": 36,
+"x": 44,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20699,
+"ladder": "Ladder 14",
+"led": 35,
+"x": 45,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20698,
+"ladder": "Ladder 14",
+"led": 34,
+"x": 46,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20697,
+"ladder": "Ladder 14",
+"led": 33,
+"x": 47,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20696,
+"ladder": "Ladder 14",
+"led": 32,
+"x": 48,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20462,
+"ladder": "Ladder 10",
+"led": 2,
+"x": 131,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20463,
+"ladder": "Ladder 10",
+"led": 3,
+"x": 132,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20464,
+"ladder": "Ladder 10",
+"led": 4,
+"x": 133,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20465,
+"ladder": "Ladder 10",
+"led": 5,
+"x": 134,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20466,
+"ladder": "Ladder 10",
+"led": 6,
+"x": 135,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20467,
+"ladder": "Ladder 10",
+"led": 7,
+"x": 136,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20468,
+"ladder": "Ladder 10",
+"led": 8,
+"x": 137,
+"y": 3,
+"part": "curve"
+},
+{
+"fid": 20709,
+"ladder": "Ladder 14",
+"led": 45,
+"x": 35,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20708,
+"ladder": "Ladder 14",
+"led": 44,
+"x": 36,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20707,
+"ladder": "Ladder 14",
+"led": 43,
+"x": 37,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20706,
+"ladder": "Ladder 14",
+"led": 42,
+"x": 38,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20705,
+"ladder": "Ladder 14",
+"led": 41,
+"x": 39,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20704,
+"ladder": "Ladder 14",
+"led": 40,
+"x": 40,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20703,
+"ladder": "Ladder 14",
+"led": 39,
+"x": 41,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20469,
+"ladder": "Ladder 10",
+"led": 9,
+"x": 138,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20470,
+"ladder": "Ladder 10",
+"led": 10,
+"x": 139,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20471,
+"ladder": "Ladder 10",
+"led": 11,
+"x": 140,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20472,
+"ladder": "Ladder 10",
+"led": 12,
+"x": 141,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20473,
+"ladder": "Ladder 10",
+"led": 13,
+"x": 142,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20474,
+"ladder": "Ladder 10",
+"led": 14,
+"x": 143,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20475,
+"ladder": "Ladder 10",
+"led": 15,
+"x": 144,
+"y": 4,
+"part": "curve"
+},
+{
+"fid": 20715,
+"ladder": "Ladder 14",
+"led": 51,
+"x": 29,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20714,
+"ladder": "Ladder 14",
+"led": 50,
+"x": 30,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20713,
+"ladder": "Ladder 14",
+"led": 49,
+"x": 31,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20712,
+"ladder": "Ladder 14",
+"led": 48,
+"x": 32,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20711,
+"ladder": "Ladder 14",
+"led": 47,
+"x": 33,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20710,
+"ladder": "Ladder 14",
+"led": 46,
+"x": 34,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20476,
+"ladder": "Ladder 10",
+"led": 16,
+"x": 145,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20477,
+"ladder": "Ladder 10",
+"led": 17,
+"x": 146,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20478,
+"ladder": "Ladder 10",
+"led": 18,
+"x": 147,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20479,
+"ladder": "Ladder 10",
+"led": 19,
+"x": 148,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20480,
+"ladder": "Ladder 10",
+"led": 20,
+"x": 149,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20481,
+"ladder": "Ladder 10",
+"led": 21,
+"x": 150,
+"y": 5,
+"part": "curve"
+},
+{
+"fid": 20720,
+"ladder": "Ladder 14",
+"led": 56,
+"x": 24,
+"y": 6,
+"part": "curve"
+},
+{
+"fid": 20719,
+"ladder": "Ladder 14",
+"led": 55,
+"x": 25,
+"y": 6,
+"part": "curve"
+},
+{
+"fid": 20718,
+"ladder": "Ladder 14",
+"led": 54,
+"x": 26,
+"y": 6,
+"part": "curve"
+},
+{
+"fid": 20717,
+"ladder": "Ladder 14",
+"led": 53,
+"x": 27,
+"y": 6,
+"part": "curve"
+},
+{
+"fid": 20716,
+"ladder": "Ladder 14",
+"led": 52,
+"x": 28,
+"y": 6,
+"part": "curve"
+},
+{
+"fid": 20482,
+"ladder": "Ladder 10",
+"led": 22,
+"x": 151,
+"y": 6,
+"part": "curve"
+},
+{
+"fid": 20483,
+"ladder": "Ladder 10",
+"led": 23,
+"x": 152,
+"y": 6,
+"part": "curve"
+},
+{
+"fid": 20484,
+"ladder": "Ladder 10",
+"led": 24,
+"x": 153,
+"y": 6,
+"part": "curve"
+},
+{
+"fid": 20485,
+"ladder": "Ladder 10",
+"led": 25,
+"x": 154,
+"y": 6,
+"part": "curve"
+},
+{
+"fid": 20486,
+"ladder": "Ladder 10",
+"led": 26,
+"x": 155,
+"y": 6,
+"part": "curve"
+},
+{
+"fid": 20725,
+"ladder": "Ladder 14",
+"led": 61,
+"x": 19,
+"y": 7,
+"part": "curve"
+},
+{
+"fid": 20724,
+"ladder": "Ladder 14",
+"led": 60,
+"x": 20,
+"y": 7,
+"part": "curve"
+},
+{
+"fid": 20723,
+"ladder": "Ladder 14",
+"led": 59,
+"x": 21,
+"y": 7,
+"part": "curve"
+},
+{
+"fid": 20722,
+"ladder": "Ladder 14",
+"led": 58,
+"x": 22,
+"y": 7,
+"part": "curve"
+},
+{
+"fid": 20721,
+"ladder": "Ladder 14",
+"led": 57,
+"x": 23,
+"y": 7,
+"part": "curve"
+},
+{
+"fid": 20487,
+"ladder": "Ladder 10",
+"led": 27,
+"x": 156,
+"y": 7,
+"part": "curve"
+},
+{
+"fid": 20488,
+"ladder": "Ladder 10",
+"led": 28,
+"x": 157,
+"y": 7,
+"part": "curve"
+},
+{
+"fid": 20489,
+"ladder": "Ladder 10",
+"led": 29,
+"x": 158,
+"y": 7,
+"part": "curve"
+},
+{
+"fid": 20490,
+"ladder": "Ladder 10",
+"led": 30,
+"x": 159,
+"y": 7,
+"part": "curve"
+},
+{
+"fid": 20491,
+"ladder": "Ladder 10",
+"led": 31,
+"x": 160,
+"y": 7,
+"part": "curve"
+},
+{
+"fid": 20729,
+"ladder": "Ladder 14",
+"led": 65,
+"x": 15,
+"y": 8,
+"part": "curve"
+},
+{
+"fid": 20728,
+"ladder": "Ladder 14",
+"led": 64,
+"x": 16,
+"y": 8,
+"part": "curve"
+},
+{
+"fid": 20727,
+"ladder": "Ladder 14",
+"led": 63,
+"x": 17,
+"y": 8,
+"part": "curve"
+},
+{
+"fid": 20726,
+"ladder": "Ladder 14",
+"led": 62,
+"x": 18,
+"y": 8,
+"part": "curve"
+},
+{
+"fid": 20492,
+"ladder": "Ladder 10",
+"led": 32,
+"x": 161,
+"y": 8,
+"part": "curve"
+},
+{
+"fid": 20493,
+"ladder": "Ladder 10",
+"led": 33,
+"x": 162,
+"y": 8,
+"part": "curve"
+},
+{
+"fid": 20494,
+"ladder": "Ladder 10",
+"led": 34,
+"x": 163,
+"y": 8,
+"part": "curve"
+},
+{
+"fid": 20495,
+"ladder": "Ladder 10",
+"led": 35,
+"x": 164,
+"y": 8,
+"part": "curve"
+},
+{
+"fid": 20734,
+"ladder": "Ladder 14",
+"led": 70,
+"x": 10,
+"y": 9,
+"part": "curve"
+},
+{
+"fid": 20733,
+"ladder": "Ladder 14",
+"led": 69,
+"x": 11,
+"y": 9,
+"part": "curve"
+},
+{
+"fid": 20732,
+"ladder": "Ladder 14",
+"led": 68,
+"x": 12,
+"y": 9,
+"part": "curve"
+},
+{
+"fid": 20731,
+"ladder": "Ladder 14",
+"led": 67,
+"x": 13,
+"y": 9,
+"part": "curve"
+},
+{
+"fid": 20730,
+"ladder": "Ladder 14",
+"led": 66,
+"x": 14,
+"y": 9,
+"part": "curve"
+},
+{
+"fid": 20496,
+"ladder": "Ladder 10",
+"led": 36,
+"x": 165,
+"y": 9,
+"part": "curve"
+},
+{
+"fid": 20497,
+"ladder": "Ladder 10",
+"led": 37,
+"x": 166,
+"y": 9,
+"part": "curve"
+},
+{
+"fid": 20498,
+"ladder": "Ladder 10",
+"led": 38,
+"x": 167,
+"y": 9,
+"part": "curve"
+},
+{
+"fid": 20499,
+"ladder": "Ladder 10",
+"led": 39,
+"x": 168,
+"y": 9,
+"part": "curve"
+},
+{
+"fid": 20500,
+"ladder": "Ladder 10",
+"led": 40,
+"x": 169,
+"y": 9,
+"part": "curve"
+},
+{
+"fid": 20738,
+"ladder": "Ladder 14",
+"led": 74,
+"x": 6,
+"y": 10,
+"part": "curve"
+},
+{
+"fid": 20737,
+"ladder": "Ladder 14",
+"led": 73,
+"x": 7,
+"y": 10,
+"part": "curve"
+},
+{
+"fid": 20736,
+"ladder": "Ladder 14",
+"led": 72,
+"x": 8,
+"y": 10,
+"part": "curve"
+},
+{
+"fid": 20735,
+"ladder": "Ladder 14",
+"led": 71,
+"x": 9,
+"y": 10,
+"part": "curve"
+},
+{
+"fid": 20501,
+"ladder": "Ladder 10",
+"led": 41,
+"x": 170,
+"y": 10,
+"part": "curve"
+},
+{
+"fid": 20502,
+"ladder": "Ladder 10",
+"led": 42,
+"x": 171,
+"y": 10,
+"part": "curve"
+},
+{
+"fid": 20503,
+"ladder": "Ladder 10",
+"led": 43,
+"x": 172,
+"y": 10,
+"part": "curve"
+},
+{
+"fid": 20504,
+"ladder": "Ladder 10",
+"led": 44,
+"x": 173,
+"y": 10,
+"part": "curve"
+},
+{
+"fid": 20742,
+"ladder": "Ladder 14",
+"led": 78,
+"x": 2,
+"y": 11,
+"part": "curve"
+},
+{
+"fid": 20741,
+"ladder": "Ladder 14",
+"led": 77,
+"x": 3,
+"y": 11,
+"part": "curve"
+},
+{
+"fid": 20740,
+"ladder": "Ladder 14",
+"led": 76,
+"x": 4,
+"y": 11,
+"part": "curve"
+},
+{
+"fid": 20739,
+"ladder": "Ladder 14",
+"led": 75,
+"x": 5,
+"y": 11,
+"part": "curve"
+},
+{
+"fid": 20505,
+"ladder": "Ladder 10",
+"led": 45,
+"x": 174,
+"y": 11,
+"part": "curve"
+},
+{
+"fid": 20506,
+"ladder": "Ladder 10",
+"led": 46,
+"x": 175,
+"y": 11,
+"part": "curve"
+},
+{
+"fid": 20507,
+"ladder": "Ladder 10",
+"led": 47,
+"x": 176,
+"y": 11,
+"part": "curve"
+},
+{
+"fid": 20508,
+"ladder": "Ladder 10",
+"led": 48,
+"x": 177,
+"y": 11,
+"part": "curve"
+},
+{
+"fid": 20744,
+"ladder": "Ladder 14",
+"led": 80,
+"x": 0,
+"y": 12,
+"part": "curve"
+},
+{
+"fid": 20743,
+"ladder": "Ladder 14",
+"led": 79,
+"x": 1,
+"y": 12,
+"part": "curve"
+},
+{
+"fid": 20509,
+"ladder": "Ladder 10",
+"led": 49,
+"x": 178,
+"y": 12,
+"part": "curve"
+},
+{
+"fid": 20510,
+"ladder": "Ladder 10",
+"led": 50,
+"x": 179,
+"y": 12,
+"part": "curve"
+},
+{
+"fid": 20663,
+"ladder": "Ladder13",
+"led": 50,
+"x": 0,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20662,
+"ladder": "Ladder13",
+"led": 49,
+"x": 2,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20661,
+"ladder": "Ladder13",
+"led": 48,
+"x": 4,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20660,
+"ladder": "Ladder13",
+"led": 47,
+"x": 6,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20659,
+"ladder": "Ladder13",
+"led": 46,
+"x": 8,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20658,
+"ladder": "Ladder13",
+"led": 45,
+"x": 10,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20657,
+"ladder": "Ladder13",
+"led": 44,
+"x": 12,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20656,
+"ladder": "Ladder13",
+"led": 43,
+"x": 14,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20655,
+"ladder": "Ladder13",
+"led": 42,
+"x": 16,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20654,
+"ladder": "Ladder13",
+"led": 41,
+"x": 18,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20653,
+"ladder": "Ladder13",
+"led": 40,
+"x": 20,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20652,
+"ladder": "Ladder13",
+"led": 39,
+"x": 22,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20651,
+"ladder": "Ladder13",
+"led": 38,
+"x": 24,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20650,
+"ladder": "Ladder13",
+"led": 37,
+"x": 26,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20649,
+"ladder": "Ladder13",
+"led": 36,
+"x": 28,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20648,
+"ladder": "Ladder13",
+"led": 35,
+"x": 30,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20647,
+"ladder": "Ladder13",
+"led": 34,
+"x": 32,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20646,
+"ladder": "Ladder13",
+"led": 33,
+"x": 34,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20645,
+"ladder": "Ladder13",
+"led": 32,
+"x": 36,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20644,
+"ladder": "Ladder13",
+"led": 31,
+"x": 38,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20643,
+"ladder": "Ladder13",
+"led": 30,
+"x": 40,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20642,
+"ladder": "Ladder13",
+"led": 29,
+"x": 42,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20641,
+"ladder": "Ladder13",
+"led": 28,
+"x": 44,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20629,
+"ladder": "Ladder13",
+"led": 16,
+"x": 46,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20628,
+"ladder": "Ladder13",
+"led": 15,
+"x": 48,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20627,
+"ladder": "Ladder13",
+"led": 14,
+"x": 50,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20626,
+"ladder": "Ladder13",
+"led": 13,
+"x": 52,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20625,
+"ladder": "Ladder13",
+"led": 12,
+"x": 54,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20624,
+"ladder": "Ladder13",
+"led": 11,
+"x": 56,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20623,
+"ladder": "Ladder13",
+"led": 10,
+"x": 58,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20622,
+"ladder": "Ladder13",
+"led": 9,
+"x": 60,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20621,
+"ladder": "Ladder13",
+"led": 8,
+"x": 62,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20620,
+"ladder": "Ladder13",
+"led": 7,
+"x": 64,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20619,
+"ladder": "Ladder13",
+"led": 6,
+"x": 66,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20618,
+"ladder": "Ladder13",
+"led": 5,
+"x": 68,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20617,
+"ladder": "Ladder13",
+"led": 4,
+"x": 70,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20616,
+"ladder": "Ladder13",
+"led": 3,
+"x": 72,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20615,
+"ladder": "Ladder13",
+"led": 2,
+"x": 74,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20614,
+"ladder": "Ladder13",
+"led": 1,
+"x": 76,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20612,
+"ladder": "Ladder 12",
+"led": 50,
+"x": 78,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20611,
+"ladder": "Ladder 12",
+"led": 49,
+"x": 80,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20610,
+"ladder": "Ladder 12",
+"led": 48,
+"x": 82,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20609,
+"ladder": "Ladder 12",
+"led": 47,
+"x": 84,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20608,
+"ladder": "Ladder 12",
+"led": 46,
+"x": 86,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20607,
+"ladder": "Ladder 12",
+"led": 45,
+"x": 88,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20606,
+"ladder": "Ladder 12",
+"led": 44,
+"x": 90,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20605,
+"ladder": "Ladder 12",
+"led": 43,
+"x": 92,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20604,
+"ladder": "Ladder 12",
+"led": 42,
+"x": 94,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20603,
+"ladder": "Ladder 12",
+"led": 41,
+"x": 96,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20602,
+"ladder": "Ladder 12",
+"led": 40,
+"x": 98,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20601,
+"ladder": "Ladder 12",
+"led": 39,
+"x": 100,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20600,
+"ladder": "Ladder 12",
+"led": 38,
+"x": 102,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20599,
+"ladder": "Ladder 12",
+"led": 37,
+"x": 104,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20598,
+"ladder": "Ladder 12",
+"led": 36,
+"x": 106,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20597,
+"ladder": "Ladder 12",
+"led": 35,
+"x": 108,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20596,
+"ladder": "Ladder 12",
+"led": 34,
+"x": 110,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20595,
+"ladder": "Ladder 12",
+"led": 33,
+"x": 112,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20594,
+"ladder": "Ladder 12",
+"led": 32,
+"x": 114,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20593,
+"ladder": "Ladder 12",
+"led": 31,
+"x": 116,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20592,
+"ladder": "Ladder 12",
+"led": 30,
+"x": 118,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20591,
+"ladder": "Ladder 12",
+"led": 29,
+"x": 120,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20590,
+"ladder": "Ladder 12",
+"led": 28,
+"x": 122,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20589,
+"ladder": "Ladder 12",
+"led": 27,
+"x": 124,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20588,
+"ladder": "Ladder 12",
+"led": 26,
+"x": 126,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20587,
+"ladder": "Ladder 12",
+"led": 25,
+"x": 128,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20586,
+"ladder": "Ladder 12",
+"led": 24,
+"x": 130,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20585,
+"ladder": "Ladder 12",
+"led": 23,
+"x": 132,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20584,
+"ladder": "Ladder 12",
+"led": 22,
+"x": 134,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20583,
+"ladder": "Ladder 12",
+"led": 21,
+"x": 136,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20582,
+"ladder": "Ladder 12",
+"led": 20,
+"x": 138,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20581,
+"ladder": "Ladder 12",
+"led": 19,
+"x": 140,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20580,
+"ladder": "Ladder 12",
+"led": 18,
+"x": 142,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20579,
+"ladder": "Ladder 12",
+"led": 17,
+"x": 144,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20578,
+"ladder": "Ladder 12",
+"led": 16,
+"x": 146,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20577,
+"ladder": "Ladder 12",
+"led": 15,
+"x": 148,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20576,
+"ladder": "Ladder 12",
+"led": 14,
+"x": 150,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20575,
+"ladder": "Ladder 12",
+"led": 13,
+"x": 152,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20574,
+"ladder": "Ladder 12",
+"led": 12,
+"x": 154,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20573,
+"ladder": "Ladder 12",
+"led": 11,
+"x": 156,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20572,
+"ladder": "Ladder 12",
+"led": 10,
+"x": 158,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20571,
+"ladder": "Ladder 12",
+"led": 9,
+"x": 160,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20570,
+"ladder": "Ladder 12",
+"led": 8,
+"x": 162,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20569,
+"ladder": "Ladder 12",
+"led": 7,
+"x": 164,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20568,
+"ladder": "Ladder 12",
+"led": 6,
+"x": 166,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20567,
+"ladder": "Ladder 12",
+"led": 5,
+"x": 168,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20566,
+"ladder": "Ladder 12",
+"led": 4,
+"x": 170,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20565,
+"ladder": "Ladder 12",
+"led": 3,
+"x": 172,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20564,
+"ladder": "Ladder 12",
+"led": 2,
+"x": 174,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20563,
+"ladder": "Ladder 12",
+"led": 1,
+"x": 176,
+"y": 14,
+"part": "base"
+},
+{
+"fid": 20408,
+"ladder": "Ladder 8",
+"led": 50,
+"x": 0,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20407,
+"ladder": "Ladder 8",
+"led": 49,
+"x": 2,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20406,
+"ladder": "Ladder 8",
+"led": 48,
+"x": 4,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20405,
+"ladder": "Ladder 8",
+"led": 47,
+"x": 6,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20404,
+"ladder": "Ladder 8",
+"led": 46,
+"x": 8,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20403,
+"ladder": "Ladder 8",
+"led": 45,
+"x": 10,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20402,
+"ladder": "Ladder 8",
+"led": 44,
+"x": 12,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20401,
+"ladder": "Ladder 8",
+"led": 43,
+"x": 14,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20400,
+"ladder": "Ladder 8",
+"led": 42,
+"x": 16,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20399,
+"ladder": "Ladder 8",
+"led": 41,
+"x": 18,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20398,
+"ladder": "Ladder 8",
+"led": 40,
+"x": 20,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20397,
+"ladder": "Ladder 8",
+"led": 39,
+"x": 22,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20396,
+"ladder": "Ladder 8",
+"led": 38,
+"x": 24,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20395,
+"ladder": "Ladder 8",
+"led": 37,
+"x": 26,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20394,
+"ladder": "Ladder 8",
+"led": 36,
+"x": 28,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20393,
+"ladder": "Ladder 8",
+"led": 35,
+"x": 30,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20392,
+"ladder": "Ladder 8",
+"led": 34,
+"x": 32,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20391,
+"ladder": "Ladder 8",
+"led": 33,
+"x": 34,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20390,
+"ladder": "Ladder 8",
+"led": 32,
+"x": 36,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20389,
+"ladder": "Ladder 8",
+"led": 31,
+"x": 38,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20388,
+"ladder": "Ladder 8",
+"led": 30,
+"x": 40,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20387,
+"ladder": "Ladder 8",
+"led": 29,
+"x": 42,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20386,
+"ladder": "Ladder 8",
+"led": 28,
+"x": 44,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20374,
+"ladder": "Ladder 8",
+"led": 16,
+"x": 46,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20373,
+"ladder": "Ladder 8",
+"led": 15,
+"x": 48,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20372,
+"ladder": "Ladder 8",
+"led": 14,
+"x": 50,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20371,
+"ladder": "Ladder 8",
+"led": 13,
+"x": 52,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20370,
+"ladder": "Ladder 8",
+"led": 12,
+"x": 54,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20369,
+"ladder": "Ladder 8",
+"led": 11,
+"x": 56,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20368,
+"ladder": "Ladder 8",
+"led": 10,
+"x": 58,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20367,
+"ladder": "Ladder 8",
+"led": 9,
+"x": 60,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20366,
+"ladder": "Ladder 8",
+"led": 8,
+"x": 62,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20365,
+"ladder": "Ladder 8",
+"led": 7,
+"x": 64,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20364,
+"ladder": "Ladder 8",
+"led": 6,
+"x": 66,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20363,
+"ladder": "Ladder 8",
+"led": 5,
+"x": 68,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20362,
+"ladder": "Ladder 8",
+"led": 4,
+"x": 70,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20361,
+"ladder": "Ladder 8",
+"led": 3,
+"x": 72,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20360,
+"ladder": "Ladder 8",
+"led": 2,
+"x": 74,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20359,
+"ladder": "Ladder 8",
+"led": 1,
+"x": 76,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20357,
+"ladder": "Ladder 7",
+"led": 50,
+"x": 78,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20356,
+"ladder": "Ladder 7",
+"led": 49,
+"x": 80,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20355,
+"ladder": "Ladder 7",
+"led": 48,
+"x": 82,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20354,
+"ladder": "Ladder 7",
+"led": 47,
+"x": 84,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20353,
+"ladder": "Ladder 7",
+"led": 46,
+"x": 86,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20352,
+"ladder": "Ladder 7",
+"led": 45,
+"x": 88,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20351,
+"ladder": "Ladder 7",
+"led": 44,
+"x": 90,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20350,
+"ladder": "Ladder 7",
+"led": 43,
+"x": 92,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20349,
+"ladder": "Ladder 7",
+"led": 42,
+"x": 94,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20348,
+"ladder": "Ladder 7",
+"led": 41,
+"x": 96,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20347,
+"ladder": "Ladder 7",
+"led": 40,
+"x": 98,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20346,
+"ladder": "Ladder 7",
+"led": 39,
+"x": 100,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20345,
+"ladder": "Ladder 7",
+"led": 38,
+"x": 102,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20344,
+"ladder": "Ladder 7",
+"led": 37,
+"x": 104,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20343,
+"ladder": "Ladder 7",
+"led": 36,
+"x": 106,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20342,
+"ladder": "Ladder 7",
+"led": 35,
+"x": 108,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20341,
+"ladder": "Ladder 7",
+"led": 34,
+"x": 110,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20340,
+"ladder": "Ladder 7",
+"led": 33,
+"x": 112,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20339,
+"ladder": "Ladder 7",
+"led": 32,
+"x": 114,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20338,
+"ladder": "Ladder 7",
+"led": 31,
+"x": 116,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20337,
+"ladder": "Ladder 7",
+"led": 30,
+"x": 118,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20336,
+"ladder": "Ladder 7",
+"led": 29,
+"x": 120,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20335,
+"ladder": "Ladder 7",
+"led": 28,
+"x": 122,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20334,
+"ladder": "Ladder 7",
+"led": 27,
+"x": 124,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20333,
+"ladder": "Ladder 7",
+"led": 26,
+"x": 126,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20332,
+"ladder": "Ladder 7",
+"led": 25,
+"x": 128,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20331,
+"ladder": "Ladder 7",
+"led": 24,
+"x": 130,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20330,
+"ladder": "Ladder 7",
+"led": 23,
+"x": 132,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20329,
+"ladder": "Ladder 7",
+"led": 22,
+"x": 134,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20328,
+"ladder": "Ladder 7",
+"led": 21,
+"x": 136,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20327,
+"ladder": "Ladder 7",
+"led": 20,
+"x": 138,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20326,
+"ladder": "Ladder 7",
+"led": 19,
+"x": 140,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20325,
+"ladder": "Ladder 7",
+"led": 18,
+"x": 142,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20324,
+"ladder": "Ladder 7",
+"led": 17,
+"x": 144,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20323,
+"ladder": "Ladder 7",
+"led": 16,
+"x": 146,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20322,
+"ladder": "Ladder 7",
+"led": 15,
+"x": 148,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20321,
+"ladder": "Ladder 7",
+"led": 14,
+"x": 150,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20320,
+"ladder": "Ladder 7",
+"led": 13,
+"x": 152,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20319,
+"ladder": "Ladder 7",
+"led": 12,
+"x": 154,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20318,
+"ladder": "Ladder 7",
+"led": 11,
+"x": 156,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20317,
+"ladder": "Ladder 7",
+"led": 10,
+"x": 158,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20316,
+"ladder": "Ladder 7",
+"led": 9,
+"x": 160,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20315,
+"ladder": "Ladder 7",
+"led": 8,
+"x": 162,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20314,
+"ladder": "Ladder 7",
+"led": 7,
+"x": 164,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20313,
+"ladder": "Ladder 7",
+"led": 6,
+"x": 166,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20312,
+"ladder": "Ladder 7",
+"led": 5,
+"x": 168,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20311,
+"ladder": "Ladder 7",
+"led": 4,
+"x": 170,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20310,
+"ladder": "Ladder 7",
+"led": 3,
+"x": 172,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20309,
+"ladder": "Ladder 7",
+"led": 2,
+"x": 174,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20308,
+"ladder": "Ladder 7",
+"led": 1,
+"x": 176,
+"y": 15,
+"part": "base"
+},
+{
+"fid": 20155,
+"ladder": "Ladder 4",
+"led": 1,
+"x": 0,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20156,
+"ladder": "Ladder 4",
+"led": 2,
+"x": 2,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20157,
+"ladder": "Ladder 4",
+"led": 3,
+"x": 4,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20158,
+"ladder": "Ladder 4",
+"led": 4,
+"x": 6,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20159,
+"ladder": "Ladder 4",
+"led": 5,
+"x": 8,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20206,
+"ladder": "Ladder 5",
+"led": 1,
+"x": 12,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20207,
+"ladder": "Ladder 5",
+"led": 2,
+"x": 14,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20208,
+"ladder": "Ladder 5",
+"led": 3,
+"x": 16,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20209,
+"ladder": "Ladder 5",
+"led": 4,
+"x": 18,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20210,
+"ladder": "Ladder 5",
+"led": 5,
+"x": 20,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20385,
+"ladder": "Ladder 8",
+"led": 27,
+"x": 44,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20375,
+"ladder": "Ladder 8",
+"led": 17,
+"x": 46,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20640,
+"ladder": "Ladder13",
+"led": 27,
+"x": 50,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20630,
+"ladder": "Ladder13",
+"led": 17,
+"x": 52,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20257,
+"ladder": "Ladder 6",
+"led": 1,
+"x": 78,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20258,
+"ladder": "Ladder 6",
+"led": 2,
+"x": 80,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20259,
+"ladder": "Ladder 6",
+"led": 3,
+"x": 82,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20260,
+"ladder": "Ladder 6",
+"led": 4,
+"x": 84,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20261,
+"ladder": "Ladder 6",
+"led": 5,
+"x": 86,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20104,
+"ladder": "Ladder 3",
+"led": 1,
+"x": 90,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20105,
+"ladder": "Ladder 3",
+"led": 2,
+"x": 92,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20106,
+"ladder": "Ladder 3",
+"led": 3,
+"x": 94,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20107,
+"ladder": "Ladder 3",
+"led": 4,
+"x": 96,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20108,
+"ladder": "Ladder 3",
+"led": 5,
+"x": 98,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20053,
+"ladder": "Ladder 2",
+"led": 1,
+"x": 156,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20054,
+"ladder": "Ladder 2",
+"led": 2,
+"x": 158,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20055,
+"ladder": "Ladder 2",
+"led": 3,
+"x": 160,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20056,
+"ladder": "Ladder 2",
+"led": 4,
+"x": 162,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20057,
+"ladder": "Ladder 2",
+"led": 5,
+"x": 164,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20002,
+"ladder": "Ladder 1",
+"led": 1,
+"x": 168,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20003,
+"ladder": "Ladder 1",
+"led": 2,
+"x": 170,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20004,
+"ladder": "Ladder 1",
+"led": 3,
+"x": 172,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20005,
+"ladder": "Ladder 1",
+"led": 4,
+"x": 174,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20006,
+"ladder": "Ladder 1",
+"led": 5,
+"x": 176,
+"y": 16,
+"part": "base"
+},
+{
+"fid": 20164,
+"ladder": "Ladder 4",
+"led": 10,
+"x": 0,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20163,
+"ladder": "Ladder 4",
+"led": 9,
+"x": 2,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20162,
+"ladder": "Ladder 4",
+"led": 8,
+"x": 4,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20161,
+"ladder": "Ladder 4",
+"led": 7,
+"x": 6,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20160,
+"ladder": "Ladder 4",
+"led": 6,
+"x": 8,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20215,
+"ladder": "Ladder 5",
+"led": 10,
+"x": 12,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20214,
+"ladder": "Ladder 5",
+"led": 9,
+"x": 14,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20213,
+"ladder": "Ladder 5",
+"led": 8,
+"x": 16,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20212,
+"ladder": "Ladder 5",
+"led": 7,
+"x": 18,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20211,
+"ladder": "Ladder 5",
+"led": 6,
+"x": 20,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20384,
+"ladder": "Ladder 8",
+"led": 26,
+"x": 44,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20376,
+"ladder": "Ladder 8",
+"led": 18,
+"x": 46,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20639,
+"ladder": "Ladder13",
+"led": 26,
+"x": 50,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20631,
+"ladder": "Ladder13",
+"led": 18,
+"x": 52,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20266,
+"ladder": "Ladder 6",
+"led": 10,
+"x": 78,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20265,
+"ladder": "Ladder 6",
+"led": 9,
+"x": 80,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20264,
+"ladder": "Ladder 6",
+"led": 8,
+"x": 82,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20263,
+"ladder": "Ladder 6",
+"led": 7,
+"x": 84,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20262,
+"ladder": "Ladder 6",
+"led": 6,
+"x": 86,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20113,
+"ladder": "Ladder 3",
+"led": 10,
+"x": 90,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20112,
+"ladder": "Ladder 3",
+"led": 9,
+"x": 92,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20111,
+"ladder": "Ladder 3",
+"led": 8,
+"x": 94,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20110,
+"ladder": "Ladder 3",
+"led": 7,
+"x": 96,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20109,
+"ladder": "Ladder 3",
+"led": 6,
+"x": 98,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20062,
+"ladder": "Ladder 2",
+"led": 10,
+"x": 156,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20061,
+"ladder": "Ladder 2",
+"led": 9,
+"x": 158,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20060,
+"ladder": "Ladder 2",
+"led": 8,
+"x": 160,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20059,
+"ladder": "Ladder 2",
+"led": 7,
+"x": 162,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20058,
+"ladder": "Ladder 2",
+"led": 6,
+"x": 164,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20011,
+"ladder": "Ladder 1",
+"led": 10,
+"x": 168,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20010,
+"ladder": "Ladder 1",
+"led": 9,
+"x": 170,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20009,
+"ladder": "Ladder 1",
+"led": 8,
+"x": 172,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20008,
+"ladder": "Ladder 1",
+"led": 7,
+"x": 174,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20007,
+"ladder": "Ladder 1",
+"led": 6,
+"x": 176,
+"y": 17,
+"part": "base"
+},
+{
+"fid": 20165,
+"ladder": "Ladder 4",
+"led": 11,
+"x": 0,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20166,
+"ladder": "Ladder 4",
+"led": 12,
+"x": 2,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20167,
+"ladder": "Ladder 4",
+"led": 13,
+"x": 4,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20168,
+"ladder": "Ladder 4",
+"led": 14,
+"x": 6,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20169,
+"ladder": "Ladder 4",
+"led": 15,
+"x": 8,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20216,
+"ladder": "Ladder 5",
+"led": 11,
+"x": 12,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20217,
+"ladder": "Ladder 5",
+"led": 12,
+"x": 14,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20218,
+"ladder": "Ladder 5",
+"led": 13,
+"x": 16,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20219,
+"ladder": "Ladder 5",
+"led": 14,
+"x": 18,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20220,
+"ladder": "Ladder 5",
+"led": 15,
+"x": 20,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20383,
+"ladder": "Ladder 8",
+"led": 25,
+"x": 44,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20377,
+"ladder": "Ladder 8",
+"led": 19,
+"x": 46,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20638,
+"ladder": "Ladder13",
+"led": 25,
+"x": 50,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20632,
+"ladder": "Ladder13",
+"led": 19,
+"x": 52,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20267,
+"ladder": "Ladder 6",
+"led": 11,
+"x": 78,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20268,
+"ladder": "Ladder 6",
+"led": 12,
+"x": 80,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20269,
+"ladder": "Ladder 6",
+"led": 13,
+"x": 82,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20270,
+"ladder": "Ladder 6",
+"led": 14,
+"x": 84,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20271,
+"ladder": "Ladder 6",
+"led": 15,
+"x": 86,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20114,
+"ladder": "Ladder 3",
+"led": 11,
+"x": 90,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20115,
+"ladder": "Ladder 3",
+"led": 12,
+"x": 92,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20116,
+"ladder": "Ladder 3",
+"led": 13,
+"x": 94,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20117,
+"ladder": "Ladder 3",
+"led": 14,
+"x": 96,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20118,
+"ladder": "Ladder 3",
+"led": 15,
+"x": 98,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20063,
+"ladder": "Ladder 2",
+"led": 11,
+"x": 156,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20064,
+"ladder": "Ladder 2",
+"led": 12,
+"x": 158,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20065,
+"ladder": "Ladder 2",
+"led": 13,
+"x": 160,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20066,
+"ladder": "Ladder 2",
+"led": 14,
+"x": 162,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20067,
+"ladder": "Ladder 2",
+"led": 15,
+"x": 164,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20012,
+"ladder": "Ladder 1",
+"led": 11,
+"x": 168,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20013,
+"ladder": "Ladder 1",
+"led": 12,
+"x": 170,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20014,
+"ladder": "Ladder 1",
+"led": 13,
+"x": 172,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20015,
+"ladder": "Ladder 1",
+"led": 14,
+"x": 174,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20016,
+"ladder": "Ladder 1",
+"led": 15,
+"x": 176,
+"y": 18,
+"part": "base"
+},
+{
+"fid": 20174,
+"ladder": "Ladder 4",
+"led": 20,
+"x": 0,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20173,
+"ladder": "Ladder 4",
+"led": 19,
+"x": 2,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20172,
+"ladder": "Ladder 4",
+"led": 18,
+"x": 4,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20171,
+"ladder": "Ladder 4",
+"led": 17,
+"x": 6,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20170,
+"ladder": "Ladder 4",
+"led": 16,
+"x": 8,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20225,
+"ladder": "Ladder 5",
+"led": 20,
+"x": 12,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20224,
+"ladder": "Ladder 5",
+"led": 19,
+"x": 14,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20223,
+"ladder": "Ladder 5",
+"led": 18,
+"x": 16,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20222,
+"ladder": "Ladder 5",
+"led": 17,
+"x": 18,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20221,
+"ladder": "Ladder 5",
+"led": 16,
+"x": 20,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20382,
+"ladder": "Ladder 8",
+"led": 24,
+"x": 44,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20378,
+"ladder": "Ladder 8",
+"led": 20,
+"x": 46,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20637,
+"ladder": "Ladder13",
+"led": 24,
+"x": 50,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20633,
+"ladder": "Ladder13",
+"led": 20,
+"x": 52,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20276,
+"ladder": "Ladder 6",
+"led": 20,
+"x": 78,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20275,
+"ladder": "Ladder 6",
+"led": 19,
+"x": 80,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20274,
+"ladder": "Ladder 6",
+"led": 18,
+"x": 82,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20273,
+"ladder": "Ladder 6",
+"led": 17,
+"x": 84,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20272,
+"ladder": "Ladder 6",
+"led": 16,
+"x": 86,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20123,
+"ladder": "Ladder 3",
+"led": 20,
+"x": 90,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20122,
+"ladder": "Ladder 3",
+"led": 19,
+"x": 92,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20121,
+"ladder": "Ladder 3",
+"led": 18,
+"x": 94,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20120,
+"ladder": "Ladder 3",
+"led": 17,
+"x": 96,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20119,
+"ladder": "Ladder 3",
+"led": 16,
+"x": 98,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20072,
+"ladder": "Ladder 2",
+"led": 20,
+"x": 156,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20071,
+"ladder": "Ladder 2",
+"led": 19,
+"x": 158,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20070,
+"ladder": "Ladder 2",
+"led": 18,
+"x": 160,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20069,
+"ladder": "Ladder 2",
+"led": 17,
+"x": 162,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20068,
+"ladder": "Ladder 2",
+"led": 16,
+"x": 164,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20021,
+"ladder": "Ladder 1",
+"led": 20,
+"x": 168,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20020,
+"ladder": "Ladder 1",
+"led": 19,
+"x": 170,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20019,
+"ladder": "Ladder 1",
+"led": 18,
+"x": 172,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20018,
+"ladder": "Ladder 1",
+"led": 17,
+"x": 174,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20017,
+"ladder": "Ladder 1",
+"led": 16,
+"x": 176,
+"y": 19,
+"part": "base"
+},
+{
+"fid": 20175,
+"ladder": "Ladder 4",
+"led": 21,
+"x": 0,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20176,
+"ladder": "Ladder 4",
+"led": 22,
+"x": 2,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20177,
+"ladder": "Ladder 4",
+"led": 23,
+"x": 4,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20178,
+"ladder": "Ladder 4",
+"led": 24,
+"x": 6,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20179,
+"ladder": "Ladder 4",
+"led": 25,
+"x": 8,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20226,
+"ladder": "Ladder 5",
+"led": 21,
+"x": 12,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20227,
+"ladder": "Ladder 5",
+"led": 22,
+"x": 14,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20228,
+"ladder": "Ladder 5",
+"led": 23,
+"x": 16,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20229,
+"ladder": "Ladder 5",
+"led": 24,
+"x": 18,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20230,
+"ladder": "Ladder 5",
+"led": 25,
+"x": 20,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20381,
+"ladder": "Ladder 8",
+"led": 23,
+"x": 44,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20379,
+"ladder": "Ladder 8",
+"led": 21,
+"x": 46,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20636,
+"ladder": "Ladder13",
+"led": 23,
+"x": 50,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20634,
+"ladder": "Ladder13",
+"led": 21,
+"x": 52,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20277,
+"ladder": "Ladder 6",
+"led": 21,
+"x": 78,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20278,
+"ladder": "Ladder 6",
+"led": 22,
+"x": 80,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20279,
+"ladder": "Ladder 6",
+"led": 23,
+"x": 82,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20280,
+"ladder": "Ladder 6",
+"led": 24,
+"x": 84,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20281,
+"ladder": "Ladder 6",
+"led": 25,
+"x": 86,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20124,
+"ladder": "Ladder 3",
+"led": 21,
+"x": 90,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20125,
+"ladder": "Ladder 3",
+"led": 22,
+"x": 92,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20126,
+"ladder": "Ladder 3",
+"led": 23,
+"x": 94,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20127,
+"ladder": "Ladder 3",
+"led": 24,
+"x": 96,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20128,
+"ladder": "Ladder 3",
+"led": 25,
+"x": 98,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20512,
+"ladder": "Ladder 11",
+"led": 1,
+"x": 104,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20513,
+"ladder": "Ladder 11",
+"led": 2,
+"x": 106,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20514,
+"ladder": "Ladder 11",
+"led": 3,
+"x": 108,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20515,
+"ladder": "Ladder 11",
+"led": 4,
+"x": 110,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20516,
+"ladder": "Ladder 11",
+"led": 5,
+"x": 112,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20517,
+"ladder": "Ladder 11",
+"led": 6,
+"x": 114,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20518,
+"ladder": "Ladder 11",
+"led": 7,
+"x": 116,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20519,
+"ladder": "Ladder 11",
+"led": 8,
+"x": 118,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20520,
+"ladder": "Ladder 11",
+"led": 9,
+"x": 120,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20521,
+"ladder": "Ladder 11",
+"led": 10,
+"x": 122,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20522,
+"ladder": "Ladder 11",
+"led": 11,
+"x": 124,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20523,
+"ladder": "Ladder 11",
+"led": 12,
+"x": 126,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20524,
+"ladder": "Ladder 11",
+"led": 13,
+"x": 128,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20525,
+"ladder": "Ladder 11",
+"led": 14,
+"x": 130,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20526,
+"ladder": "Ladder 11",
+"led": 15,
+"x": 132,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20527,
+"ladder": "Ladder 11",
+"led": 16,
+"x": 134,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20528,
+"ladder": "Ladder 11",
+"led": 17,
+"x": 136,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20529,
+"ladder": "Ladder 11",
+"led": 18,
+"x": 138,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20530,
+"ladder": "Ladder 11",
+"led": 19,
+"x": 140,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20531,
+"ladder": "Ladder 11",
+"led": 20,
+"x": 142,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20532,
+"ladder": "Ladder 11",
+"led": 21,
+"x": 144,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20533,
+"ladder": "Ladder 11",
+"led": 22,
+"x": 146,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20534,
+"ladder": "Ladder 11",
+"led": 23,
+"x": 148,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20535,
+"ladder": "Ladder 11",
+"led": 24,
+"x": 150,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20536,
+"ladder": "Ladder 11",
+"led": 25,
+"x": 152,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20073,
+"ladder": "Ladder 2",
+"led": 21,
+"x": 156,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20074,
+"ladder": "Ladder 2",
+"led": 22,
+"x": 158,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20075,
+"ladder": "Ladder 2",
+"led": 23,
+"x": 160,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20076,
+"ladder": "Ladder 2",
+"led": 24,
+"x": 162,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20077,
+"ladder": "Ladder 2",
+"led": 25,
+"x": 164,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20022,
+"ladder": "Ladder 1",
+"led": 21,
+"x": 168,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20023,
+"ladder": "Ladder 1",
+"led": 22,
+"x": 170,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20024,
+"ladder": "Ladder 1",
+"led": 23,
+"x": 172,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20025,
+"ladder": "Ladder 1",
+"led": 24,
+"x": 174,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20026,
+"ladder": "Ladder 1",
+"led": 25,
+"x": 176,
+"y": 20,
+"part": "base"
+},
+{
+"fid": 20184,
+"ladder": "Ladder 4",
+"led": 30,
+"x": 0,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20183,
+"ladder": "Ladder 4",
+"led": 29,
+"x": 2,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20182,
+"ladder": "Ladder 4",
+"led": 28,
+"x": 4,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20181,
+"ladder": "Ladder 4",
+"led": 27,
+"x": 6,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20180,
+"ladder": "Ladder 4",
+"led": 26,
+"x": 8,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20235,
+"ladder": "Ladder 5",
+"led": 30,
+"x": 12,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20234,
+"ladder": "Ladder 5",
+"led": 29,
+"x": 14,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20233,
+"ladder": "Ladder 5",
+"led": 28,
+"x": 16,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20232,
+"ladder": "Ladder 5",
+"led": 27,
+"x": 18,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20231,
+"ladder": "Ladder 5",
+"led": 26,
+"x": 20,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20380,
+"ladder": "Ladder 8",
+"led": 22,
+"x": 46,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20635,
+"ladder": "Ladder13",
+"led": 22,
+"x": 52,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20286,
+"ladder": "Ladder 6",
+"led": 30,
+"x": 78,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20285,
+"ladder": "Ladder 6",
+"led": 29,
+"x": 80,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20284,
+"ladder": "Ladder 6",
+"led": 28,
+"x": 82,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20283,
+"ladder": "Ladder 6",
+"led": 27,
+"x": 84,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20282,
+"ladder": "Ladder 6",
+"led": 26,
+"x": 86,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20133,
+"ladder": "Ladder 3",
+"led": 30,
+"x": 90,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20132,
+"ladder": "Ladder 3",
+"led": 29,
+"x": 92,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20131,
+"ladder": "Ladder 3",
+"led": 28,
+"x": 94,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20130,
+"ladder": "Ladder 3",
+"led": 27,
+"x": 96,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20129,
+"ladder": "Ladder 3",
+"led": 26,
+"x": 98,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20561,
+"ladder": "Ladder 11",
+"led": 50,
+"x": 104,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20560,
+"ladder": "Ladder 11",
+"led": 49,
+"x": 106,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20559,
+"ladder": "Ladder 11",
+"led": 48,
+"x": 108,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20558,
+"ladder": "Ladder 11",
+"led": 47,
+"x": 110,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20557,
+"ladder": "Ladder 11",
+"led": 46,
+"x": 112,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20556,
+"ladder": "Ladder 11",
+"led": 45,
+"x": 114,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20555,
+"ladder": "Ladder 11",
+"led": 44,
+"x": 116,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20554,
+"ladder": "Ladder 11",
+"led": 43,
+"x": 118,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20553,
+"ladder": "Ladder 11",
+"led": 42,
+"x": 120,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20552,
+"ladder": "Ladder 11",
+"led": 41,
+"x": 122,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20551,
+"ladder": "Ladder 11",
+"led": 40,
+"x": 124,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20550,
+"ladder": "Ladder 11",
+"led": 39,
+"x": 126,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20549,
+"ladder": "Ladder 11",
+"led": 38,
+"x": 128,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20548,
+"ladder": "Ladder 11",
+"led": 37,
+"x": 130,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20547,
+"ladder": "Ladder 11",
+"led": 36,
+"x": 132,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20546,
+"ladder": "Ladder 11",
+"led": 35,
+"x": 134,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20545,
+"ladder": "Ladder 11",
+"led": 34,
+"x": 136,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20544,
+"ladder": "Ladder 11",
+"led": 33,
+"x": 138,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20543,
+"ladder": "Ladder 11",
+"led": 32,
+"x": 140,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20542,
+"ladder": "Ladder 11",
+"led": 31,
+"x": 142,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20541,
+"ladder": "Ladder 11",
+"led": 30,
+"x": 144,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20540,
+"ladder": "Ladder 11",
+"led": 29,
+"x": 146,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20539,
+"ladder": "Ladder 11",
+"led": 28,
+"x": 148,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20538,
+"ladder": "Ladder 11",
+"led": 27,
+"x": 150,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20537,
+"ladder": "Ladder 11",
+"led": 26,
+"x": 152,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20082,
+"ladder": "Ladder 2",
+"led": 30,
+"x": 156,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20081,
+"ladder": "Ladder 2",
+"led": 29,
+"x": 158,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20080,
+"ladder": "Ladder 2",
+"led": 28,
+"x": 160,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20079,
+"ladder": "Ladder 2",
+"led": 27,
+"x": 162,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20078,
+"ladder": "Ladder 2",
+"led": 26,
+"x": 164,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20031,
+"ladder": "Ladder 1",
+"led": 30,
+"x": 168,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20030,
+"ladder": "Ladder 1",
+"led": 29,
+"x": 170,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20029,
+"ladder": "Ladder 1",
+"led": 28,
+"x": 172,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20028,
+"ladder": "Ladder 1",
+"led": 27,
+"x": 174,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20027,
+"ladder": "Ladder 1",
+"led": 26,
+"x": 176,
+"y": 21,
+"part": "base"
+},
+{
+"fid": 20185,
+"ladder": "Ladder 4",
+"led": 31,
+"x": 0,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20186,
+"ladder": "Ladder 4",
+"led": 32,
+"x": 2,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20187,
+"ladder": "Ladder 4",
+"led": 33,
+"x": 4,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20188,
+"ladder": "Ladder 4",
+"led": 34,
+"x": 6,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20189,
+"ladder": "Ladder 4",
+"led": 35,
+"x": 8,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20236,
+"ladder": "Ladder 5",
+"led": 31,
+"x": 12,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20237,
+"ladder": "Ladder 5",
+"led": 32,
+"x": 14,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20238,
+"ladder": "Ladder 5",
+"led": 33,
+"x": 16,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20239,
+"ladder": "Ladder 5",
+"led": 34,
+"x": 18,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20240,
+"ladder": "Ladder 5",
+"led": 35,
+"x": 20,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20287,
+"ladder": "Ladder 6",
+"led": 31,
+"x": 78,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20288,
+"ladder": "Ladder 6",
+"led": 32,
+"x": 80,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20289,
+"ladder": "Ladder 6",
+"led": 33,
+"x": 82,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20290,
+"ladder": "Ladder 6",
+"led": 34,
+"x": 84,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20291,
+"ladder": "Ladder 6",
+"led": 35,
+"x": 86,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20134,
+"ladder": "Ladder 3",
+"led": 31,
+"x": 90,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20135,
+"ladder": "Ladder 3",
+"led": 32,
+"x": 92,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20136,
+"ladder": "Ladder 3",
+"led": 33,
+"x": 94,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20137,
+"ladder": "Ladder 3",
+"led": 34,
+"x": 96,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20138,
+"ladder": "Ladder 3",
+"led": 35,
+"x": 98,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20083,
+"ladder": "Ladder 2",
+"led": 31,
+"x": 156,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20084,
+"ladder": "Ladder 2",
+"led": 32,
+"x": 158,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20085,
+"ladder": "Ladder 2",
+"led": 33,
+"x": 160,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20086,
+"ladder": "Ladder 2",
+"led": 34,
+"x": 162,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20087,
+"ladder": "Ladder 2",
+"led": 35,
+"x": 164,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20032,
+"ladder": "Ladder 1",
+"led": 31,
+"x": 168,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20033,
+"ladder": "Ladder 1",
+"led": 32,
+"x": 170,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20034,
+"ladder": "Ladder 1",
+"led": 33,
+"x": 172,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20035,
+"ladder": "Ladder 1",
+"led": 34,
+"x": 174,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20036,
+"ladder": "Ladder 1",
+"led": 35,
+"x": 176,
+"y": 22,
+"part": "base"
+},
+{
+"fid": 20194,
+"ladder": "Ladder 4",
+"led": 40,
+"x": 0,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20193,
+"ladder": "Ladder 4",
+"led": 39,
+"x": 2,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20192,
+"ladder": "Ladder 4",
+"led": 38,
+"x": 4,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20191,
+"ladder": "Ladder 4",
+"led": 37,
+"x": 6,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20190,
+"ladder": "Ladder 4",
+"led": 36,
+"x": 8,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20245,
+"ladder": "Ladder 5",
+"led": 40,
+"x": 12,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20244,
+"ladder": "Ladder 5",
+"led": 39,
+"x": 14,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20243,
+"ladder": "Ladder 5",
+"led": 38,
+"x": 16,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20242,
+"ladder": "Ladder 5",
+"led": 37,
+"x": 18,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20241,
+"ladder": "Ladder 5",
+"led": 36,
+"x": 20,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20296,
+"ladder": "Ladder 6",
+"led": 40,
+"x": 78,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20295,
+"ladder": "Ladder 6",
+"led": 39,
+"x": 80,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20294,
+"ladder": "Ladder 6",
+"led": 38,
+"x": 82,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20293,
+"ladder": "Ladder 6",
+"led": 37,
+"x": 84,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20292,
+"ladder": "Ladder 6",
+"led": 36,
+"x": 86,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20143,
+"ladder": "Ladder 3",
+"led": 40,
+"x": 90,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20142,
+"ladder": "Ladder 3",
+"led": 39,
+"x": 92,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20141,
+"ladder": "Ladder 3",
+"led": 38,
+"x": 94,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20140,
+"ladder": "Ladder 3",
+"led": 37,
+"x": 96,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20139,
+"ladder": "Ladder 3",
+"led": 36,
+"x": 98,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20092,
+"ladder": "Ladder 2",
+"led": 40,
+"x": 156,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20091,
+"ladder": "Ladder 2",
+"led": 39,
+"x": 158,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20090,
+"ladder": "Ladder 2",
+"led": 38,
+"x": 160,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20089,
+"ladder": "Ladder 2",
+"led": 37,
+"x": 162,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20088,
+"ladder": "Ladder 2",
+"led": 36,
+"x": 164,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20041,
+"ladder": "Ladder 1",
+"led": 40,
+"x": 168,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20040,
+"ladder": "Ladder 1",
+"led": 39,
+"x": 170,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20039,
+"ladder": "Ladder 1",
+"led": 38,
+"x": 172,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20038,
+"ladder": "Ladder 1",
+"led": 37,
+"x": 174,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20037,
+"ladder": "Ladder 1",
+"led": 36,
+"x": 176,
+"y": 23,
+"part": "base"
+},
+{
+"fid": 20195,
+"ladder": "Ladder 4",
+"led": 41,
+"x": 0,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20196,
+"ladder": "Ladder 4",
+"led": 42,
+"x": 2,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20197,
+"ladder": "Ladder 4",
+"led": 43,
+"x": 4,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20198,
+"ladder": "Ladder 4",
+"led": 44,
+"x": 6,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20199,
+"ladder": "Ladder 4",
+"led": 45,
+"x": 8,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20246,
+"ladder": "Ladder 5",
+"led": 41,
+"x": 12,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20247,
+"ladder": "Ladder 5",
+"led": 42,
+"x": 14,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20248,
+"ladder": "Ladder 5",
+"led": 43,
+"x": 16,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20249,
+"ladder": "Ladder 5",
+"led": 44,
+"x": 18,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20250,
+"ladder": "Ladder 5",
+"led": 45,
+"x": 20,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20297,
+"ladder": "Ladder 6",
+"led": 41,
+"x": 78,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20298,
+"ladder": "Ladder 6",
+"led": 42,
+"x": 80,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20299,
+"ladder": "Ladder 6",
+"led": 43,
+"x": 82,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20300,
+"ladder": "Ladder 6",
+"led": 44,
+"x": 84,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20301,
+"ladder": "Ladder 6",
+"led": 45,
+"x": 86,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20144,
+"ladder": "Ladder 3",
+"led": 41,
+"x": 90,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20145,
+"ladder": "Ladder 3",
+"led": 42,
+"x": 92,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20146,
+"ladder": "Ladder 3",
+"led": 43,
+"x": 94,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20147,
+"ladder": "Ladder 3",
+"led": 44,
+"x": 96,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20148,
+"ladder": "Ladder 3",
+"led": 45,
+"x": 98,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20093,
+"ladder": "Ladder 2",
+"led": 41,
+"x": 156,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20094,
+"ladder": "Ladder 2",
+"led": 42,
+"x": 158,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20095,
+"ladder": "Ladder 2",
+"led": 43,
+"x": 160,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20096,
+"ladder": "Ladder 2",
+"led": 44,
+"x": 162,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20097,
+"ladder": "Ladder 2",
+"led": 45,
+"x": 164,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20042,
+"ladder": "Ladder 1",
+"led": 41,
+"x": 168,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20043,
+"ladder": "Ladder 1",
+"led": 42,
+"x": 170,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20044,
+"ladder": "Ladder 1",
+"led": 43,
+"x": 172,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20045,
+"ladder": "Ladder 1",
+"led": 44,
+"x": 174,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20046,
+"ladder": "Ladder 1",
+"led": 45,
+"x": 176,
+"y": 24,
+"part": "base"
+},
+{
+"fid": 20204,
+"ladder": "Ladder 4",
+"led": 50,
+"x": 0,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20203,
+"ladder": "Ladder 4",
+"led": 49,
+"x": 2,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20202,
+"ladder": "Ladder 4",
+"led": 48,
+"x": 4,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20201,
+"ladder": "Ladder 4",
+"led": 47,
+"x": 6,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20200,
+"ladder": "Ladder 4",
+"led": 46,
+"x": 8,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20255,
+"ladder": "Ladder 5",
+"led": 50,
+"x": 12,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20254,
+"ladder": "Ladder 5",
+"led": 49,
+"x": 14,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20253,
+"ladder": "Ladder 5",
+"led": 48,
+"x": 16,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20252,
+"ladder": "Ladder 5",
+"led": 47,
+"x": 18,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20251,
+"ladder": "Ladder 5",
+"led": 46,
+"x": 20,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20306,
+"ladder": "Ladder 6",
+"led": 50,
+"x": 78,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20305,
+"ladder": "Ladder 6",
+"led": 49,
+"x": 80,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20304,
+"ladder": "Ladder 6",
+"led": 48,
+"x": 82,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20303,
+"ladder": "Ladder 6",
+"led": 47,
+"x": 84,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20302,
+"ladder": "Ladder 6",
+"led": 46,
+"x": 86,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20153,
+"ladder": "Ladder 3",
+"led": 50,
+"x": 90,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20152,
+"ladder": "Ladder 3",
+"led": 49,
+"x": 92,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20151,
+"ladder": "Ladder 3",
+"led": 48,
+"x": 94,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20150,
+"ladder": "Ladder 3",
+"led": 47,
+"x": 96,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20149,
+"ladder": "Ladder 3",
+"led": 46,
+"x": 98,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20102,
+"ladder": "Ladder 2",
+"led": 50,
+"x": 156,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20101,
+"ladder": "Ladder 2",
+"led": 49,
+"x": 158,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20100,
+"ladder": "Ladder 2",
+"led": 48,
+"x": 160,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20099,
+"ladder": "Ladder 2",
+"led": 47,
+"x": 162,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20098,
+"ladder": "Ladder 2",
+"led": 46,
+"x": 164,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20051,
+"ladder": "Ladder 1",
+"led": 50,
+"x": 168,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20050,
+"ladder": "Ladder 1",
+"led": 49,
+"x": 170,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20049,
+"ladder": "Ladder 1",
+"led": 48,
+"x": 172,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20048,
+"ladder": "Ladder 1",
+"led": 47,
+"x": 174,
+"y": 25,
+"part": "base"
+},
+{
+"fid": 20047,
+"ladder": "Ladder 1",
+"led": 46,
+"x": 176,
+"y": 25,
+"part": "base"
+}
+]
+}

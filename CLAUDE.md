@@ -1,14 +1,22 @@
 # MA3 MCP — project context
 
 A grandMA3 Lua plugin that makes the grandMA3 light an MCP server. Public personal repo:
-https://github.com/upipibi/MA3-MCP (Aaron's, not the Northwoods org). State as of 2026-11-21:
-v0.2.0-alpha.8 runs on the console and on onPC, stored in the show file `Christmas 2026`. onPC on this
-Mac is the MCP's own station (user `MCP`), and the MCP has programmed its first songs.
+https://github.com/upipibi/MA3-MCP (Aaron's, not the Northwoods org). State as of 2026-12-17:
+**v0.2.0-alpha.11 runs on the console** (his import from the stick), in the show file `Christmas 2026`.
+The newest GitHub pre-release is alpha.9; the alpha.10 and alpha.11 source is committed (his `/save`,
+2026-12-17) and not released: a release is his call and his number. The MCP has programmed three
+weekends of songs (Nov 29, Dec 6, Dec 13).
+
+**Last job, 2026-12-17:** `Macro 40` `TC Slot 1` and `Macro 41` `TC Slot 2` move the timecode shows he
+tagged `backup` (Timecode 1-15) between slots; built and run on the console, all left on slot 1.
+The macros were not in a saved show when the session ended (told him). Record:
+`docs/jobs/2026-12-17-tc-slot-macros.md`.
 
 **This repo is public.** No console or network addresses, no PIN, no private paths in anything that
 gets committed. Raw data read from Aaron's shows (per-show reports, exports, his stage plot, the
 production schedule) is git-ignored (the "raw show data" block in `.gitignore`) and backed up to the
-project's OneDrive secrets folder (`VS Code/MA3 MCP/` in Aaron's OneDrive, the tier described in the
+project's OneDrive secrets folder (`VS Code/MA3 MCP/` in Aaron's OneDrive; `.cache/jobs/`, the working
+data of open jobs such as the key calibration, goes there too; the tier described in the
 org's `FILE-ORGANIZATION.md`), same sub-paths (Aaron, 2026-11-05: "we just keep show data in the OneDrive secrets"). `/save` copies
 new ignored files under `docs/` there.
 
@@ -31,6 +39,19 @@ NOT DO THIS AGAIN". The rules, which override any plan, roadmap phase or skill:
 - **On the console, only proven-safe tools and addresses, only for the job he asked for.**
 - **Ask whether a service or rehearsal is running** before any console request on a Sunday, or any
   time he has said "in service". Reads count.
+- **2026-12-03, a Thursday morning, my export reads crashed the console** (Aaron: "console crashed").
+  I was checking the Dec 6 songs I had just written. A full `ma3_export` of a 7.5 MB song answered
+  HTTP 500 (the Lua out-of-memory of `docs/GAPS.md` row 47). I kept going with a workaround
+  (`max_bytes` 3.5 MB, which still loads the whole file into the console's Lua): five more exports
+  of 2.4 to 7.5 MB in about four minutes, and the console went down during the sixth
+  (`Sequence 1`). Cause not proven; memory is the likely one. The rules from it:
+  - **No `ma3_export` of a sequence with cue values on a console build older than 0.2.0-alpha.11.**
+    alpha.11 pages the export and collects its own garbage, and passed on the desk the same day
+    (61 MB of song exports, memory flat). Always through `tools/ma3_export.py`, which refuses an
+    older plugin and stops when the station's memory grows.
+  - **An HTTP 500 or any out-of-memory sign from the console ends the big reads for that session.**
+    It is the console saying it is hurt. Never answer it with a workaround on the same station.
+  - A check that needs exports is not a reason to export. Say "not read back" instead.
 - **Never leave a background process talking to the console.**
 - **The object that hung is found (2026-11-21, reproduced on onPC): `ma3_object "Geometry "`**, the
   address a fixture type's geometry collection reports for itself. Resolving it never returns. The
@@ -39,16 +60,165 @@ NOT DO THIS AGAIN". The rules, which override any plan, roadmap phase or skill:
   Until the fixed build runs on the console, never send an address that came out of `ma3_children`
   of a fixture type, and still treat unfamiliar classes there as dangerous.
 
+## Key light tracking calibration: paused 2026-12-10, resume here
+
+Aaron: "lets save where we are for now. Save what you learned as a skill, and we'll contiue to
+calibrate later." The show is saved (`ma3_save`, 2026-12-10 evening) with all of it.
+
+- **Live now:** key lights 1811-1818 re-positioned in the patch from his four-cue calibration
+  sequence (276 `Spot Calibration`); MArker 1 and 2 set to zero offset (they carried about 3.6 m of
+  hand-nudged offset, the real cause of the miss). His verdict: "thats so much better", then 1815 and
+  1818 "slightly off": about 2 ft upstage and 1 ft house right of the marker at downstage centre.
+- **Next, when he raises it:** three more marks on the gridded stage floor (cues 5-7 in Sequence 276,
+  marker 1's circle on each mark, read with `tools/psn_listen.py`), then
+  `python3 tools/track_cal.py read|solve|write .cache/jobs/2026-12-10-key-calibration`. Add the marks
+  to that folder's `job.json` as `"placed": "exact"`, `sigma` 0.15.
+- **How:** skill `ma3-tracking-calibration` (`.claude/skills/`). Record with every wrong turn:
+  `docs/jobs/2026-12-10-key-calibration/README.md`. Do not trim positions by eye.
+- **Not his to answer again:** the marks' heights (1 and 2 on OpenFollow's floor, 3 and 4 are
+  23 3/8 in higher), the camera (on the front catwalk, not overhead; position in OpenFollow's settings).
+- **Same day, also live:** Left Platform pixels (600, universes 80-85), Layout 1 ramp rows. Still
+  waiting on his word "groups": groups 700 and 709 hold the old curve LEDs.
+- **His side, said once:** the Lighting mini's onPC was taken out of the console's session for a
+  bench that day; the failover is off until it rejoins.
+
+## Start here after the compact (written 2026-12-03, Thursday, about 12:15)
+
+Aaron: "prepare for me to compact, then I'll review what you programmed". **His review is next; wait for
+it.** Everything below this block is older and is history where it disagrees.
+
+- **What is on the console, all read back and equal to plan:** Dec 6 = Sequences 20-24 on Page 6.106-110;
+  Dec 13 = Sequences 26, 27 and his own 12 on Page 7.106-108. The Blessing (25) was deleted on his word:
+  it runs on the `Message` look. Record, donors, what I heard in each song, undo groups, limits:
+  `docs/jobs/2026-12-03-dec-6-13/README.md`. The script is `build.py` there (`plan`, `run`, `verify`).
+  **Never re-run `run` on a sequence that has cues** (it checks and refuses; keep it that way).
+- **The show is saved** (Aaron, 2026-12-03, about 12:20: "saved"), with the Dec 6 and Dec 13 cues, the
+  Page 7 change and the Blessing delete. Backup before the Dec 13 work: `Christmas 2026_mcp_1203_1736`.
+- **When he says he changed something:** read it from the console with
+  `python3 tools/ma3_export.py "Sequence <n>" <out.xml>`, compare with my build in
+  `docs/research/shows/christmas-2026-study/built-2026-12-03/seq<n>.xml` using
+  `python3 -I tools/song_diff.py <built.xml> <now.xml> docs/research/shows/christmas-2026-study/fixtures.json`,
+  and fold the lessons into `docs/PROGRAMMING-STYLE.md` (last section) the same session. Do not ask
+  him what he changed. Still unread from before: his Nov 29 edits to Sequences 11, 12, 13 (the same
+  two commands now work on the console).
+- **The console and its plugin (read "Console safety" first):** the plugin runs on the console; that
+  is his decision and not up for discussion ("THE PLUGIN IS SUPPOSE TO RUN ON THE FUCKING CONSOLE, FIX
+  IT"). It crashed the console on 2026-12-03 through alpha.9's whole-file exports; alpha.11 reads a
+  page at a time and collects its own garbage, and read 13 songs (about 90 MB) with the Lua memory
+  between 8 and 10 MB. Song values come off the desk only through `tools/ma3_export.py`. Watch
+  `lua_kb` in `ma3_status` in any long job. `tools/mcp_call.py` sets `.cache/console-hold.json` on
+  any 5xx or broken connection and then refuses every console call: tell him, find the cause, remove
+  the file only on his word. Jobs go through the console's plugin now (`tools/mcp_call.py`), as his
+  user: never `Store` (copy an empty cue or sequence instead), never touch his programmer.
+- **Hearing a song:** Planning Center downloads (recording, stems, charts) through
+  `download_plan_attachment` into Weekend Rundown's `rundown-builder/ma3-mcp-tmp/<song>/`, moved to
+  `.cache/pco/<date>/<song>/` at once; `whisper-cli -m ~/.cache/whisper-cpp/ggml-large-v3-turbo.bin`
+  for a timed transcript; section times written by hand into `sections.json`;
+  `tools/song_sections.py` for level and drums per section. Method and open ends: `docs/GAPS.md`,
+  "Programming gaps" P1.
+- **Open with Aaron:** a guide track or rehearsal recording per song (P5, asked once,
+  unanswered); Manger is Acoustic on Dec 13 and its recording would not download.
+- **Mine, no ask needed:** P2 (change one family inside a look: the biggest craft gap; on the console
+  it must not use his programmer, so it needs a way that does not, or the `MCP` user on onPC when he
+  runs onPC); a memory ceiling from real numbers (start level on the desk is 8.5 MB); the O Come
+  drum stem that is a different edit; the medley transcript that stops at 3:41.
+- **Committed 2026-12-17** (his `/save`): the alpha.10 and alpha.11 source, the new tools and the job
+  records since 2026-11-29. `make test` passes 3,829 on Lua 5.5 and 5.4. A GitHub release of alpha.11
+  is his call and his number.
+- The stick and onPC's library on this Mac both hold alpha.11 (`make install-onpc`, 2026-12-03), so no
+  import can bring an older build back.
+- Reply format: his global rules (label-first headings, tight budgets, no emojis, fun fact last).
+
 ## Resume here (written 2026-11-21, Saturday night, at `/save`)
 
 Aaron stopped for the night: "There are definently some tweaks need to me, but I am impressed. I was
 expected a dumpster fire, and you got very close ... /save for now, and we'll continue working on
 this later." The show was saved with `ma3_save` at the end; it holds everything below.
 
-1. **First thing next session: his tweaks to the four Nov 29 songs** (Sequences 10-13). He has not
-   said which. Ask nothing up front; when he names a tweak, change `docs/jobs/2026-11-21-nov29-songs/
-   build.py` or the cue itself, through onPC as `MCP`, and verify with `build.py verify`. Whatever he
-   corrects is a lesson for `docs/PROGRAMMING-STYLE.md`.
+0. **2026-12-03 (Thursday): "I'd like you to program this weekend and next weekend. What gaps do you
+   have, that would allow you to program better".** Dec 6 = plan 91338105 (six songs), Dec 13 = plan
+   91338106 (four). Answered with `docs/GAPS.md`, "Programming gaps" (P1-P8). Both stations were
+   unreachable that morning (onPC not running, the console's connector refused): **nothing is
+   programmed yet; it waits on onPC with its plugin.** New the same day: `tools/song_energy.py` (the
+   recording and drum stem from Planning Center give where a song lifts and drops; five Dec 6 songs
+   measured, `.cache/pco/2026-12-06/`). Asked him: a guide track or rehearsal recording per song (P5).
+   **Later that morning the console answered as plugin 0.2.0-alpha.5** (`ma3_status`: Console, Lua
+   off, show `Christmas 2026`, port 9800): the build with no console guard that was never meant to be
+   imported. How it got there is not known (most likely an import from the MA3 stick, which still
+   held alpha.5). Told Aaron to stop it and import alpha.8 from onPC's library on this Mac, as on
+   2026-11-21. Calls made to it: `ma3_status` and one `ma3_sequences {from:1,to:89,executors:false}`.
+   The show is current (Sequences 10-13 have 24 / 24 / 24 / 33 cues; 54 and 55 have cues); no Dec 6 or
+   Dec 13 song is in the pool yet. **No further call to the console until `ma3_status` reports
+   alpha.8 or newer.** The stick did hold alpha.5 (confirmed); the same morning its
+   `datapools/plugins/MA3 MCP.lua` + `.xml` were replaced with the alpha.9 release files (md5 equal to
+   `dist/` and to the published zip) and the stick ejected, for his import on the console. The PIN
+   may change with the import: if `ma3_status` answers HTTP 401, ask him for the PIN in the window,
+   do not retry.
+   **Then he imported alpha.9 and it answers** (`ma3_status`: alpha.9, Console, Lua off, same PIN).
+   Setup done through the console and verified: `docs/jobs/2026-12-03-dec-6-13/README.md`
+   (Sequences 20-27, Page 6.106-110, Page 7.106-109, backup `Christmas 2026_mcp_1203_1633`). The
+   console now runs alpha.9; onPC's library still holds alpha.8. Asked three times for onPC as `MCP`
+   for the cue writing; if he says use the console, do it there and keep each song's export small.
+   **Then "use the console", and "can you see, listen to, parse the songs ... if not, figure out how".**
+   Listening is built: `tools/song_sections.py` (timed transcript from `whisper-cli` gives the section
+   times, loudness and drum stem give each section's level; the five Dec 6 songs are done,
+   `.cache/pco/2026-12-06/<song>/sections-energy.json`). The Dec 6 cues were written through the
+   console with `docs/jobs/2026-12-03-dec-6-13/build.py` (undo groups `dec6-20` .. `dec6-24`, backup
+   `Christmas 2026_mcp_1203_1645` taken before them) and Sequence 22 checked: names, triggers, fades
+   and the first five stored looks equal to their donor cues. **Then the console crashed during my
+   export reads** (Console safety, above). The show had not been saved since the cue writes, so the
+   cues are most likely gone; the backup holds the setup and whatever he had done by then.
+   **His answer: "THE PLUGIN IS SUPPOSE TO RUN ON THE FUCKING CONSOLE, FIX IT SO IT CAN DO WHAT WE
+   NEED IT TO DO."** No more proposals to move the work off the console. Built the same day:
+   **0.2.0-alpha.10** (`CHANGELOG.md`): exports read one 256 kB page from the file, long answers
+   spliced in with one copy (1.5 MB allocated per page in the tests, where a 7.5 MB song cost about a
+   hundred), no console answer over 1.5 MB, the backup copies in chunks, `ma3_status` shows the Lua
+   memory. 3,793 tests on 5.5 and 5.4; in `dist/`; **not on a station, never run in MA**. I took his
+   order as the go for the number alpha.10. Clients: `tools/ma3_export.py` (pages, joins, strips,
+   watches the memory, refuses an older plugin) and a console hold in `tools/mcp_call.py`
+   (`.cache/console-hold.json`: set now; any 5xx sets it again; remove only on his word).
+   First calls on the console once he has imported it, in this order, his eyes on the desk: `ma3_status`
+   (note `lua_kb`), `tools/ma3_export.py "Sequence 4"` (1.7 kB), status, then one song, watching
+   `lua_kb` between pages. Then `build.py run` for Sequences 20-24 if the crash lost them (check
+   `ma3_sequences` first: a sequence with cues is not rebuilt), then `build.py verify`.
+   **alpha.10 ran on the console (his import, same day).** `ma3_status`: Lua memory 8,509 kB at start.
+   `tools/ma3_export.py "Sequence 3"` stopped itself after 8 pages: memory 10.0 to 26.5 MB, about 2 MB a
+   page left behind, still there after 30 s idle, back at 9.4 MB ten minutes later. So the console
+   collects late, and the plugin must collect its own garbage. **Built: 0.2.0-alpha.11** (full
+   collection after an answer once 2 MB has piled up; nothing but `ma3_status` if memory stays 64 MB
+   above start; 3,829 tests). In `dist/`, not on a station. The show after the crash: Sequences 20-27
+   and both pages are there (the backup's save kept them), every Dec 6 song is back to one cue.
+   Next on the console, after his import of alpha.11: status (`collections`, `last_collect.ms`), the
+   Sequence 3 export again (memory must stay within a few MB of the start), then `build.py run`, then
+   `build.py verify`. On alpha.10: small calls only, no export.
+   **alpha.11 runs on the console and is proven there (his import, about 11:45).** `Sequence 3` read in
+   full: memory 15.0 MB before, 10.1 after; each collection 3 to 5 ms. Then `build.py verify`: all five
+   Dec 6 songs and their donors read back (61 MB of exports, 302 requests, 209 collections, memory
+   between 8.3 and 10.4 MB): **49 stored cues equal their donor looks, every hold empty, VERIFIED.**
+   The export of a song on the console is safe again with alpha.11 and `tools/ma3_export.py`.
+   The console hold file is lifted (his "imported and running").
+   **Dec 13 is programmed and verified too** (Sequences 25-27, `build.py`, undo groups `dec13-25` ..
+   `dec13-27`, backup `Christmas 2026_mcp_1203_1736` before them; that backup's save holds the Dec 6
+   cues, the Dec 13 cues are unsaved until he saves). Sequence 12 is his and untouched; its acoustic
+   recording would not download. **Waiting on: his save, and his run-through of both weekends.**
+   Whatever he changes is the next lesson (`tools/ma3_export.py` then `tools/song_diff.py`).
+   His first correction: The Blessing plays under child blessings on the `Message` look; Sequence 25
+   is deleted and Page 7 is 106 Joy to the World, 107 Manger, 108 Carol Medley (`docs/CONVENTIONS.md`,
+   memory `moment-songs-use-the-moment-look`). Then: `build.py run` again (no export), and
+   `build.py verify` only on onPC or on a paged build.
+   Order once onPC is up: read Sequences 11-13 and the Dec pages fresh, bench P2 (one family into a
+   cue) on a scratch sequence, then build Dec 6 by the six rules at the end of
+   `docs/PROGRAMMING-STYLE.md`, then Dec 13.
+1. **He edited the four Nov 29 songs himself and asked me to learn from it (2026-11-29, Sunday
+   morning).** Done for Thank The Lord (all values) and for the cue lists and timing of all four:
+   `docs/PROGRAMMING-STYLE.md`, last section; tool `tools/song_diff.py`. **Still to read: the values
+   of Sequences 11, 12, 13.** The console's alpha.8 runs out of memory on a 10 MB export
+   (`docs/GAPS.md` row 47), so they need onPC started with its plugin (asked 2026-11-29), then
+   `ma3_export` through `tools/onpc_call.py` into `docs/research/shows/christmas-2026-study/
+   after-2026-11-29/`, `song_diff.py` against `built-2026-11-21/`, and the findings folded into that
+   section. `build.py` no longer matches the sequences: never re-run it on them.
+   **Source is ahead of alpha.9:** `ma3_export` pages its answer (3,671 tests); not built, not
+   numbered, not on a station. Nothing of 2026-11-29 is committed.
 2. **Stations:** alpha.8 on the console (Lua off) and on onPC (Lua on, user `MCP`, view `MCP`, in the
    console's session). **alpha.9 is released on GitHub (2026-11-22, Aaron: "go ahead and release it as
    alpha.9") and is not on a station:** it is alpha.8 plus one hardening (`Geometry` is refused
@@ -468,7 +638,7 @@ behave in a way that allows it to crash the console". Rules: "Console safety" ab
 
 | Thing | State |
 | --- | --- |
-| Plugin on the console | **0.2.0-alpha.8 since 2026-11-21** (console and onPC; alpha.7 ran for an hour before it), imported by Aaron on onPC, Lua off on the console (confirmed by `ma3_status`). GitHub: 0.2.0-alpha.9 is the newest pre-release (2026-11-22; alpha.8 plus one hardening, not on a station). |
+| Plugin on the console | **0.2.0-alpha.11 since 2026-12-03** (his import from the stick; alpha.9 and alpha.10 ran for minutes each the same morning). alpha.11 reads exports a page at a time and collects its own garbage; proven on the desk with 61 MB of song exports. Before it: 0.2.0-alpha.8 since 2026-11-21 (console and onPC; alpha.7 ran for an hour before it), imported by Aaron on onPC, Lua off on the console (confirmed by `ma3_status`). GitHub: 0.2.0-alpha.9 is the newest pre-release (2026-11-22; alpha.8 plus one hardening, not on a station). |
 | Cue Display plugin (`../MA3 Cue Display/`) | Fixed and re-imported as `Plugin 38`, verified; released as 2.0.1 (the console copy still reports 2.0.0 until the next import). Details in that project's CLAUDE.md. |
 | Stage model | Imported from Capture as MVR; Aaron switched its 3D selection off himself. |
 | Portman layout | 90 elements + box in Layout 1. Aaron re-arranged them (master with two hexes stacked below); scaled to 45 x 45 to fit the default 1920 x 1080 area. |
@@ -478,7 +648,7 @@ behave in a way that allows it to crash the console". Rules: "Console safety" ab
 | Tornado XYZ | Closed: not possible for a five-head bar as one fixture, and Aaron dropped it (2026-11-05). |
 | Tornado rings and yokes in Layout 1 | Ring masters with 960 ring sections as tiny rings, yoke masters with 120 yoke sections as cells, each in a column hanging below its master, rows 200 apart (Aaron's own re-spacing of the rings set that pattern). Verified. |
 | Release | 0.2.0-alpha.9 published on GitHub as a pre-release (2026-11-22). The stations run alpha.8. `make release` writes `dist/MA3-MCP-<version>.zip`; bump `M.VERSION` in `src/main.lua` and `Version` in `plugin/MA3 MCP.xml` (0.2.0.N) together. |
-| Timecode pool | 28 shows, one per song, same number and name as the song sequence (1-13, 54-68), each with one track targeting the song. No events yet. |
+| Timecode pool | Read 2026-12-17: he renumbered it. 21 shows: 1-15 (the Christmas songs, tagged `backup`, offsets 2h to 16h), 23, 36-40, all on slot 1. Macros 40 / 41 move the tagged ones between slot 1 and 2. (Built 2026-11-05 as 28 shows at 1-13 and 54-68.) |
 | Cue Display grid view (timecode + fades) | 2.1.0 runs on the console (after a bundler fix) and is on GitHub as a pre-release; timecode rolling and a running song still to be checked on Sunday 2026-11-08. |
 
 Job records:
@@ -496,11 +666,18 @@ Job records:
 | `docs/jobs/2026-11-05-q40-layout/` | Q40 block in Layout 1: old show's look, today's rig arrangement from patch positions (`q40.py`). |
 | `docs/jobs/2026-11-05-song-timecodes/` | One timecode show per song (PCO 1-13, Christmas 54-68) with a track on the song sequence; proven Timecode syntax. |
 | `docs/jobs/2026-11-19-tornado-odd-even/` | Groups 608 `Yoke Sections Odd` / 609 `Yoke Sections Even`: every other yoke of 606 on a two-row grid, for opposing tilt chases; why MAtricks XGroup does not do it. |
+| `docs/jobs/2026-12-01-tornado-middle/` | Group 510 `Yoke Sections Middle`: yoke 3 of every Tornado bar, from his 506. Records that he renumbered the group pool (Tornado is now the 500s; 608 / 609 stayed behind). |
+| `docs/jobs/2026-12-01-curve-frown/` | The curve (ladders 14, 9, 10) redrawn in Layout 1 as a frown, two deep in 8 px cells (`curve.py --band`); group 700 `Ladder LEDs` rebuilt as a map of the platform, 730 LEDs, curve on top, base in front (`group700.py`). |
+| `docs/jobs/2026-12-03-dec-6-13/` | Dec 6 and Dec 13: Sequences 20-27 made and both pages' song rows filled (undo group `dec-6-13-setup`); draft cue lists for Dec 6; the cues are still to write. |
 | `docs/jobs/2026-11-19-ladder-layout/` | Ladder LEDs (650 pixels on the platform) drawn in Layout 1 from his place groups; dimmer tiles moved to the `Key` box (`ladders.py`). |
 | `docs/jobs/2026-11-21-nov29-songs/` | Sequences 10-13 programmed from his own cues (status copies per role, holds empty); `build.py` plans, runs and verifies. |
 | `docs/jobs/2026-11-21-mcp-view.md` | The MCP user's one view on onPC and how windows are made by command (`Store ScreenContent`). |
 | `docs/jobs/2026-11-21-dimmer-rows/` | Dimmer tiles back in his two rows, in a `Dimmers` box between `Era` and `R1` (both tightened); first job sent through onPC as the MCP user. |
 | `docs/jobs/2026-11-21-nov-22-weekend.md` | Four songs for Nov 22 (Sequences 14, 15, 16, 18) on Page 4.106-109; made by copying an empty sequence so his programmer is never stored. |
+| `docs/jobs/2026-12-17-tc-slot-macros.md` | Macros 40 `TC Slot 1` / 41 `TC Slot 2` move the timecode shows he tagged `backup` between slots; `If Tag` goes at the end of a `Set ... Property` command; a macro made by `Copy` + `Set Macro n.1 Property "Command"`. |
+| `docs/jobs/2026-12-10-ramp-pixels-layout/` | The six new strings drawn on the ramp in Layout 1, the 180 old curve cells deleted (`ramp.py`); groups 700 / 709 still to rebuild. |
+| `docs/jobs/2026-12-10-key-calibration/` | Key lights 1811-1818 re-positioned in the patch from his four-cue calibration sequence (276) and the OpenFollow marker's coordinates; the solver, the over-fit lesson, and the proven position-write syntax (one quoted value per `Set`). The real cause of the miss was the two MArkers' own patch offsets, now zero. Live; Aaron: "thats so much better". |
+| `docs/jobs/2026-12-10-left-platform-pixels/` | Left Platform pixels (400, four strings, universes 80-83) added to the patch by command; the proven add-fixture syntax and the `cd` trap (leaving the patch applies it). |
 | `docs/jobs/2026-11-08-dimmer-curves/` | Two DMX curves and 11 dimmer assignments lost between show files, restored from the old file; where MA keeps curves, the Parameter List quirk, proven Patch-window command syntax, the stick-import open item. |
 
 ## Running a job
@@ -658,7 +835,8 @@ only route would be splitting each bar into single-head fixtures. Do not reopen 
   still contain any keyword; jobs read macros, they do not run them.
 - From the 2026-11-14 /save security review (below its confidence bar, bench on onPC): the guard
   treats both `'` and `"` as quotes; if MA quotes only with `"`, a single-quoted span could hide `;`,
-  `(`, `$` or a refused keyword from the checks. And `calls_self` compares only the first number after
+  `(`, `$` or a refused keyword from the checks. (2026-12-17: the console does take `'name'` as a
+  quoted name, `If Tag 'backup'`; whether `;` inside single quotes splits is still unbenched.) And `calls_self` compares only the first number after
   `Plugin` (`Plugin 1 + 38`); `in_request` in Main still refuses the plugin's own arguments.
 - `ma3_set` writes are not part of a `ma3_command` undo group; a job that sets executor
   properties should say so in its report. Idea: let `ma3_set` take `undo_group` too.

@@ -205,13 +205,13 @@ function M.register(tools, c, ctx, deps)
 
   local function export_part(part)
     local fs = deps.fs
-    if not fs or not fs.read then return nil, "no filesystem access in this build" end
+    if not fs or not fs.size or not fs.read_range then return nil, "no ranged file access in this build" end
     local dir, file = c:path("Temp"), "ma3_mcp_programmer.xml"
     local ok, res = pcall(function() return part:Export(dir, file) end)
     if not ok or res == false then return nil, "export failed" end
     for _, cand in ipairs({ dir .. "/" .. file, dir .. "/" .. file .. ".xml" }) do
-      local data = fs.read(cand)
-      if data then return #data > 200000 and data:sub(1, 200000) or data end
+      -- only the first 200000 bytes are ever read: a full programmer is as big as a song (2026-12-03)
+      if fs.size(cand) then return fs.read_range(cand, 0, 200000) end
     end
     return nil, "export reported success but no file appeared"
   end

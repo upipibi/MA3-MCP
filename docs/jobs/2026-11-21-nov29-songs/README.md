@@ -65,3 +65,14 @@ without it.
 
 - How it looks. I cannot see the stage; Aaron judges on a run-through.
 - The new sequences are 1.0 to 1.6 MB in memory against 0.7 MB for his (more full-look cues).
+
+## After his edits (read 2026-11-29)
+
+He edited all four during the week and asked me to learn from it. `build.py` no longer describes the
+sequences: **do not re-run it on them.** What changed and the rules drawn from it:
+`docs/PROGRAMMING-STYLE.md`, "What he changed in the songs the MCP programmed". My build is kept in
+`docs/research/shows/christmas-2026-study/built-2026-11-21/` (local), the fresh reads in
+`after-2026-11-29/`; compare with `python3 -I tools/song_diff.py <built.xml> <now.xml> <fixtures.json>`.
+Read so far: all values of Sequence 10, and cue lists and timing of 10-13. Sequences 11-13 need their
+exports through onPC (the console cannot answer 10 MB in one piece with alpha.8).
+

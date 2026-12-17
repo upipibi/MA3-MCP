@@ -42,6 +42,9 @@ local function close_client(self, i, why)
   if why then self.log("client %s closed: %s", tostring(c.ip), why) end
 end
 
+-- Nothing being read or sent: the moment the plugin may collect its garbage.
+function M:idle() return #self.clients == 0 end
+
 function M:stop()
   for i = #self.clients, 1, -1 do close_client(self, i, "shutdown") end
   if self.server then pcall(function() self.server:close() end) end

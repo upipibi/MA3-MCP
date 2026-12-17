@@ -201,6 +201,22 @@ rather than rely on the user's preferences [?: no store job has run with options
 - **Soft LTP**: when a second same-priority sequence takes over through its master, On fades from the
   old value with the master, Off jumps to the master-scaled value. Needs both sequences active; no
   effect with both masters at 100 % [D].
+- MA's own test of the priorities (`system_test_sequence_prios.lua`) [M]: a higher priority started
+  later takes the dimmer; a lower priority fired afterwards does **not** take it back; the master
+  fader scales the stored dimmer the same way at every priority (so a stored 0 % cannot be "faded in"
+  with a master fader).
+- **Temp fader = a hand scrub through cue 1's timing** [M: `system_test_exec_temp.lua`,
+  `system_test_fader_temp.lua`]: with ten fixtures delayed 1 to 10 s and no fade, the fader at 15 %
+  has fixture 1 at full and the rest at 0. So a cue needs a fade time for the Temp fader to act as a
+  smooth crossfade; with fade 0 it snaps.
+- **Pattern: "spots escape a dim" (studied 2026-12-06 for Aaron's key lights, not benched)**: a
+  `Key Dim` sequence holding the key dimmers at 0 at priority High, on a Temp fader; each spot
+  sequence (dimmer, MArker attribute) at Highest. Whatever a running spot sequence holds beats the
+  dim; every other key light follows the fader; the songs stay at LTP. Group masters cannot do this:
+  they are output modifiers applied after every playback, Super included [D: `dmx_priorities`], so no
+  sequence escapes one. The programmer (Freeze off) sits at normal LTP level, so a light held only in
+  the programmer does not escape a High sequence [D]. [?] to bench: the Temp fader of a High sequence
+  crossfading from the value a running LTP sequence gives.
 - None of this has been sent through the plugin. Cue Display reads running state (sequence on/off,
   current cue) every frame [C]; the MCP plugin has no playback tool and jobs never fire cues.
 

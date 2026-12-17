@@ -129,8 +129,13 @@ ChangeDestination Root
 
 ## What we have proven
 
-- `ma3_macros` reads every macro with its lines (command, wait, enabled) [C]. No macro created,
-  edited or run by a job.
+- `ma3_macros` reads every macro with its lines (command, wait, enabled) [C].
+- **A macro built by command without `Store` or `cd`** [C 2026-12-17]: `Copy Macro <one-line donor>
+  At Macro <n>`, `Set Macro <n>.1 Property "Command" "<command>"`, `Label Macro <n> "<name>"`. Pick a
+  donor whose line is harmless in case the `Set` fails. Names inside the command take single quotes
+  (`If Tag 'backup'`): single quotes are quotes on the console's command line [C].
+- `Macro <n>` sent through the plugin runs the macro [C 2026-12-17, Macros 40 and 41, which the job
+  had made]. Aaron's own macros are still read, never run.
 
 ## To bench on onPC
 

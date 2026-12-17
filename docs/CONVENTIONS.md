@@ -24,6 +24,11 @@ in 171–322.**
 
 Aaron switches between two views that act as two sequence pools (songs, everything else).
 
+**Not every item Planning Center types as a song gets a sequence.** A song that plays under a moment
+on stage runs on that moment's look: The Blessing during child blessings uses the existing `Message`
+look (Aaron, 2026-12-03). Before making a sequence for a short song (about a minute, no arrangement),
+read the plan item before it; if it is a moment like that, leave the song off the page and say so.
+
 **Cues are Aaron's, unless he asks.** He asked once: the four Nov 29 songs (Sequences 10-13) were
 programmed by the MCP on 2026-11-21 from his own cues (`docs/jobs/2026-11-21-nov29-songs/`). Without
 such an ask a job never creates, edits or deletes cues; it creates empty song
@@ -52,6 +57,13 @@ Rocking Around the Christmas Tree` drives `Sequence 54`). Built 2026-11-05 for s
 Each has one track targeting the song sequence; events are Aaron's. A new song that needs timecode
 gets `Store Timecode <n> "<title>"` + `Assign Sequence <n> At Timecode <n>.1.1`. The `(key)` twins
 have no show of their own.
+
+**Read 2026-12-17: he has renumbered the pool.** It holds Timecode 1-15 (the Christmas songs, offsets
+2h to 16h), 23 and 36-40, all on slot 1. Read the pool fresh; do not trust the numbers above.
+
+**Slot switch (2026-12-17).** Shows he tags `backup` (Tag 1; Timecode 1-15 that day) move together:
+`Macro 40` `TC Slot 1` and `Macro 41` `TC Slot 2`. The tag is his to assign; this is the one place
+the show uses a tag. Record: `docs/jobs/2026-12-17-tc-slot-macros.md`.
 
 ## Pages and executors
 
@@ -101,14 +113,18 @@ asks for a base update.
 
 ## Groups
 
-Number ranges by fixture family, confirmed: 100 Era, 200 Screens / Stage R1, 300 Fuze,
-400 Portman, 500 Q40, 600 Tornado (602 Rings, 603 Ring Sections, 605 Yokes, 606 Yoke
-Sections, 607 beams, 608 Yoke Sections Odd, 609 Yoke Sections Even), 700 Key, 800 LED (802 Dimmers, 804 InfiniBars, 808 LED Crop, 809 Tutu,
-811–822 Ladder 1–12), 900 Resolume fixtures, 910–912 catwalk/house, 1000 house (1000
-Main House, 1001 Lower, 1002 Upper, 1003 Side, 1004 Back Wall, 1005 Rear Upper Balcony,
-1006 Stairs, 1007 Stage Wash, 1008 Haze), 1100 Relays, 2200+ Resolume layer/song
-groups. New groups for a fixture family go in that family's hundred, next free number;
-instance groups follow the existing pattern (`Rings`, `Ring Sections`, `Yokes`, `Ladder n`).
+Number ranges by fixture family, **as read 2026-12-01** (Aaron renumbered the pool after 2026-11-19;
+read the pool fresh before any group job): 100 Era (102 Bottom, 103 Top), 200 Stage R1 / 202 Screens,
+300 Fuze (302 Fuze Key, 304 Center Down, 305 Stage Down), 400 Portman (402 Color Master, 403 Color
+Sections) and 405 Q40s, **500 Tornado** (502 Rings, 503 Ring Sections, 505 Yokes, 506 Yoke Sections,
+507 beams, 510 Yoke Sections Middle), 608 Yoke Sections Odd / 609 Yoke Sections Even (they stay in
+the 600s: Aaron, 2026-12-01, "I have them where I want them"), 700 Ladder LEDs (since 2026-12-01 a map of the real ramp and platform: 730 LEDs, X house left to right, ramp as a half circle at the top, platform in front, legs as columns with LED 1 at the floor) with the platform place groups 701-710, 800 LED (802 Dimmers,
+804 InfiniBars, 808 LED Crop, 809 Tutu, 811-822 Ladder 1-12), 900 Resolume fixtures (900, 902), 904
+Key, 905 All Key, 909 Work, 910-912 catwalk/house, 1000 house (1000 Main House, 1001 Lower, 1002 Upper,
+1003 Side, 1004 Back Wall, 1005 Rear Upper Balcony, 1006 Stairs, 1007 Stage Wash, 1008 Haze), 1100
+Relays (1102 Lobby), 2200+ Resolume layer/song groups. New groups for a fixture family go in that
+family's hundred, next free number; instance groups follow the existing pattern (`Rings`, `Ring
+Sections`, `Yokes`, `Ladder n`).
 
 ## Key light (Fuze Profiles)
 
@@ -117,14 +133,17 @@ channels), inside grouping fixture 1800 `Key / Wash`. **Physical order, stage le
 Aaron gave it 2026-11-04: 1812, 1813, 1816, 1818, 1815, 1814, 1817, 1811.** Use this order for
 any fan, selection order or new key group. All eight are on universe 31: 1812 at 31.001, 1811
 31.060, 1813 31.119, 1814 31.178, 1815 31.237, 1816 31.296, 1817 31.355, and 1818 at 31.414
-(Aaron moved it from 21.001 on 2026-11-04; read back 2026-11-05). Group 700 `Key` holds six (no 1815, no 1818); Group 702 `All Key` holds
-all eight plus six Fuze Washes.
+(Aaron moved it from 21.001 on 2026-11-04; read back 2026-11-05). The key groups are Group 904 `Key` (all eight) and Group 905 `All Key` (14: the eight plus six Fuze
+Washes), as read 2026-12-01; before the renumbering they were 700 and 702.
 
 ## Layouts
 
 Aaron is fitting Layout 1 into the default layout area: the 1920 x 1080 canvas centred on the
 origin (x -960..960, y -540..540). Family boxes tile it from the top-left (`Infini Bars`, `Tornado`).
 To make a block fit, scale positions and sizes together about its top-left corner.
+**Layout cells are 10 units or more.** Smaller ones do not draw in the Layout window on his screens (2026-12-01: the
+ladder pixels at 6-7 units showed nothing while lit; at 10, overlapping, they show and he approved). Where space is
+short, overlap 10-unit cells rather than shrink them.
 By 2026-11-05 the area is tiled: `Infini Bars`, `Tornado` and `Dimmers` on the left, `Portmans` in the
 middle, and `Era`, `R1`, `Q40`, `Key` stacked on the right. The layout reads as a plan view: upstage
 at the top, key light at the bottom, layout left = negative patch X. When a family's old-show
@@ -136,8 +155,12 @@ its parts drawn against it in the fixture's real shape: each Portman is two 7-ce
 master; each Tornado bar is five hollow 3 x 3 rings of 10 x 10 cells in a 30-wide column hanging below its
 ring master, and five 30 x 30 yoke cells in the same kind of column below its yoke master (colour
 only, names hidden, not meant to be tapped); master rows sit 200 apart, head 1 nearest the master.
-The platform pixels (`Ladder LEDs` box, bottom left, since 2026-11-19) are drawn as a front view from his place
-groups 701-710: two top lines, six legs as 5 x 10 blocks, the curve as an arc; no masters, his groups select.
+The platform pixels (`Ladder LEDs` box, bottom left) are a squeezed **plan view of the real ramp and platform**
+(since 2026-12-01, from his model `Christmas Curved Ramp (meters, per part).glb`): the curve (ladders 14, 9, 10,
+one line from the stairs at house left up and round the back) as a half-ring frown; the platform top at house
+right in front of the ramp's top end, its two strings as loops round it; the six legs (left / center / right,
+front and rear, house directions, Center Left = center front) inside the platform as 10 x 5 blocks with LED 1
+at the floor; ladder 11 and the skipped LEDs parked. Group 709 `Curve` runs on from the curve into the top.
 The dimmer tiles are his two rows (8 below, 6 above), in a `Dimmers` box between `Era` and `R1`
 (since 2026-11-21; one row in the `Key` box did not work for him: a row is an electric). Keep the
 rows of a family as he laid them out when a block has to move.

@@ -177,3 +177,48 @@ h.describe("dispatcher: slow calls are logged", function()
   local lines = table.concat(r.ctx.log:lines(), "\n")
   h.truthy(lines:find("slow: slow Sequence 12 250 ms", 1, true), lines)
 end)
+
+-- 2026-12-03: the console went down after song exports were read whole into Lua and copied on their way
+-- into the answer. These run the whole path a request takes (tool, guard, wrapping, JSON) on a console.
+local function post(r, name, args)
+  local d = mcp.new({ server_name = "t", server_version = "t", tools = r.tools, instructions = "" })
+  local body = json.encode({ jsonrpc = "2.0", id = 1, method = "tools/call", params = { name = name, arguments = args or {} } })
+  local status, _, out = d:handle({ method = "POST", path = "/mcp", headers = {}, body = body }, r.ctx)
+  return status, out, json.decode(out)
+end
+
+h.describe("console: an answer over the limit is refused before it is wrapped and sent", function()
+  local r = rig("Console")
+  r.tools.t_big = { description = "", inputSchema = { type = "object" }, handler = function() return { text = string.rep("x", mcp.CONSOLE_ANSWER_LIMIT + 10) } end }
+  r.tools.t_ok = { description = "", inputSchema = { type = "object" }, handler = function() return { text = string.rep("x", 1000) } end }
+  local _, out, msg = post(r, "t_big")
+  h.eq(msg.result.isError, true); h.truthy(msg.result.content[1].text:find("^%[console%-guard%] the answer to t_big is"), msg.result.content[1].text)
+  h.truthy(#out < 2000, "the refusal is small: " .. #out)
+  local _, _, ok = post(r, "t_ok"); h.eq(ok.result.isError, false)
+  local p = rig("onPC")
+  p.tools.t_big = r.tools.t_big
+  local _, _, onpc = post(p, "t_big"); h.eq(onpc.result.isError, false, "onPC is not limited")
+end)
+
+h.describe("console: one page of a 12 MB export allocates a few megabytes, not the file many times over", function()
+  local r = rig("Console")
+  local files = {}
+  local fs = { size = function(p) return files[p] and #files[p] or nil end,
+    read_range = function(p, offset, n) return files[p] and files[p]:sub(offset + 1, offset + n) or nil end }
+  deep.register(r.tools, r.c, r.ctx, { fs = fs })
+  files["/fake/temp/ma3_mcp_export.xml"] = string.rep('<Cue No="1"><Part><Fixture Id="101" Dimmer="55.5"/></Part></Cue>\n', 190000)
+  local d = mcp.new({ server_name = "t", server_version = "t", tools = r.tools, instructions = "" })
+  local req = { method = "POST", path = "/mcp", headers = {}, body = json.encode({ jsonrpc = "2.0", id = 1, method = "tools/call",
+    params = { name = "ma3_export", arguments = { address = "Sequence 12" } } }) }
+  collectgarbage("collect"); collectgarbage("stop")
+  local before = collectgarbage("count")
+  local _, _, out = d:handle(req, r.ctx)
+  local allocated_kb = math.floor(collectgarbage("count") - before)      -- the collector is stopped: this is everything the request allocated
+  collectgarbage("restart")
+  local msg = json.decode(out)
+  h.eq(msg.result.isError, false, msg.result.content[1].text:sub(1, 200))
+  local page_kb = deep.CONSOLE_EXPORT_PAGE // 1024
+  h.truthy(allocated_kb < 16 * page_kb, string.format("one page allocated %d kB (page %d kB)", allocated_kb, page_kb))
+  h.truthy(#out < 4 * deep.CONSOLE_EXPORT_PAGE, "the HTTP body is a small multiple of the page: " .. #out)
+  print(string.format("    one %d kB page of a 12 MB export: %d kB allocated in all, %d kB on the wire", page_kb, allocated_kb, #out // 1024))
+end)
