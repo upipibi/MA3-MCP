@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased (source only; not built, not numbered, not on a station)
+
+- **No network range is built in any more.** Builds up to alpha.11 picked a console's listening address
+  by a fixed address range. Now a console with no `bind` setting listens on 127.0.0.1 only, and its
+  start line says so and lists the station's own addresses. **Before importing a build with this
+  change on a console that runs alpha.11 or older, run `Plugin "MA3 MCP" "bind <console-ip>"` there
+  once** (the setting is kept); otherwise clients cannot connect until it is set. onPC is unchanged
+  (127.0.0.1).
+- The tests use documentation addresses (RFC 5737). 3,834 tests on Lua 5.5 and 5.4.
+
 ## 0.2.0-alpha.11 (2026-12-03): the plugin collects its own garbage
 
 alpha.10 ran on a grandMA3 light for a few minutes and showed the rest of the cause. Its Lua memory

@@ -5,9 +5,7 @@ local fake_fs = require("fake_fs")
 local json = require("json")
 local h = require("helpers")
 
--- The tests use documentation addresses (RFC 5737), never a real network. The plugin picks its
--- listening address by main.PROD_PREFIX, so the tests point that at the documentation range too.
-main.PROD_PREFIX = "^192%.0%.(%d+)%."
+-- The tests use documentation addresses (RFC 5737), never a real network.
 
 local function setup(host_type)
   local fs = fake_socket.new()
@@ -71,11 +69,22 @@ h.describe("main start on onPC binds loopback and launches the server loop", fun
   h.truthy((t.files.files["/tmp/ma3_mcp.log"] or ""):find("stopped"), "stop logged")
 end)
 
-h.describe("main start on a console binds the production address", function()
+h.describe("a console with no bind setting listens on loopback only and says how to set the address", function()
+  -- The plugin knows no network by itself: no address range is built in. Until the operator names the
+  -- address, nothing off the console can reach it.
   local t = setup("Console")
   t.Main(nil, "")
-  h.eq(t.state.server.bind_host, "192.0.2.10")
+  h.eq(t.state.server.bind_host, "127.0.0.1")
+  local said = table.concat(t.fc.echo, "\n")
+  h.truthy(said:find('bind <ip>', 1, true), "the start line names the bind argument")
+  h.truthy(said:find("192.0.2.10", 1, true) and said:find("192.168.1.5", 1, true), "and lists this station's addresses")
+  h.eq(said:find("127.0.0.1,", 1, true), nil, "loopback is not offered as a choice")
+  h.truthy((t.files.files["/tmp/ma3_mcp.log"] or ""):find("no address set", 1, true), "logged")
   t.Main(nil, "off")
+end)
+
+h.describe("the plugin source names no network range", function()
+  h.eq(main.PROD_PREFIX, nil)
 end)
 
 h.describe("main serves a tools/list with the pin and refuses without", function()

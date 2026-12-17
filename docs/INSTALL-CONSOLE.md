@@ -20,7 +20,19 @@ From the release zip: `MA3 MCP.lua` and `MA3 MCP.xml`.
 3. Save the show so the plugin stays in it.
 4. Start it: tap the plugin in the Plugins pool, or type `Plugin "MA3 MCP"`.
    The window opens with the address, the PIN and the On/Off button.
-   The command line history shows `MA3 MCP v0.1.0: listening on <console-ip>:9800`.
+   The command line history shows `MA3 MCP v<version>: listening on 127.0.0.1:9800 (no address set ...)`
+   and lists the console's own addresses.
+5. Tell it once which of the console's addresses to listen on, then stop and start it:
+
+   ```
+   Plugin "MA3 MCP" "bind <console-ip>"
+   Plugin "MA3 MCP" "off"
+   Plugin "MA3 MCP"
+   ```
+
+   The start line now reads `listening on <console-ip>:9800 (settings)`. The address is kept in the
+   settings file and survives restarts and re-imports. Until this step nothing off the console can
+   connect. (Builds up to 0.2.0-alpha.11 picked an address by a built-in range; newer ones have none.)
 
 The plugin ships off. After every show load, start it again (one tap).
 
@@ -45,9 +57,9 @@ Smoke test in Claude Code: ask for `ma3_status`; it returns the show name.
 - Command-line arguments: `Plugin "MA3 MCP" "off"`, `"status"`, `"pin"`, `"lua on"`,
   `"lua off"`, `"quarantine"`, `"quarantine clear"`, `"regen"`, `"bind <console-ip>"` or `"bind auto"`, `"<port>"` (bind and
   port take effect at the next start).
-- If the startup line says `listening on 127.0.0.1` on the console, the plugin did not find
-  the production-network address by itself: run `Plugin "MA3 MCP" "bind <console-ip>"` once,
-  then stop and start it.
+- If the startup line says `listening on 127.0.0.1` on the console, no address is set (step 5):
+  run `Plugin "MA3 MCP" "bind <console-ip>"` once, then stop and start it. `"bind auto"` clears
+  the setting again.
 - Optional pool-button colour: store an Appearance named exactly `MA3 MCP` (any colour you
   like). While the server runs the plugin's pool button wears it; when stopped it is cleared.
   Without that Appearance the button never changes.

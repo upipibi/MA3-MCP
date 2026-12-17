@@ -23,7 +23,6 @@ local ui = require("ui")
 local M = {}
 M.VERSION = "0.2.0-alpha.11"
 M.PORT = 9800
-M.PROD_PREFIX = "^10%.11%.(%d+)%."   -- the production /20 this plugin was built for; override with Plugin "MA3 MCP" "bind <ip>"
 M.SETTINGS_FILE = "ma3_mcp_settings.json"
 M.JOURNAL_FILE = "ma3_mcp_inflight.json"
 
@@ -167,11 +166,15 @@ end
 local function pick_bind(deps, c, cfg)
   if cfg.bind then return cfg.bind, "settings" end
   if c:host_type() == "onPC" then return "127.0.0.1", "onPC" end
+  -- A console has several network interfaces and the plugin knows none of them by itself: no address
+  -- range is built in. Until the operator names the address once (it is kept in the settings file),
+  -- the plugin listens on loopback only, and says which addresses this station has.
+  local mine = {}
   for _, ip in ipairs(deps.dns_ips()) do
-    local third = ip:match(M.PROD_PREFIX)
-    if third and tonumber(third) <= 15 then return ip, "production network" end
+    if not ip:match("^127%.") then mine[#mine + 1] = ip end
   end
-  return "127.0.0.1", "no production-network address found; set \"bind\" in " .. M.SETTINGS_FILE
+  return "127.0.0.1", string.format('no address set, nothing off this station can connect: run Plugin "%s" "bind <ip>" once, then stop and start the plugin%s',
+    tostring(S.plugin_name or "MA3 MCP"), #mine > 0 and ("; this station's addresses: " .. table.concat(mine, ", ")) or "")
 end
 
 local function error_body(status, reason)

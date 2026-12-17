@@ -795,14 +795,16 @@ only route would be splitting each bar into single-head fixtures. Do not reopen 
 
 ## Open items
 
-- **Network range in the source (2026-12-17).** The tests and the 2026-11-03 plan used the console's
-  real address; they now use documentation addresses (RFC 5737), on Aaron's "scrub it". The old ones
-  stay in the git history. Still in the source: `M.PROD_PREFIX` in `src/main.lua` names the production
-  range, because the plugin picks its listening address by it. Taking it out changes behaviour (a
-  console with no `bind` setting would listen on 127.0.0.1 only), so it needs a new build, his number
-  and `Plugin "MA3 MCP" "bind <ip>"` on the desk first. Offered to him, not yet answered. Tests must
-  never use a real address again: `main_test.lua` points `PROD_PREFIX` at the documentation range.
-
+- **Network range removed from the source (2026-12-17, Aaron: "sure, remove the range too").** The
+  tests, the 2026-11-03 plan and `src/main.lua` named the production network; all gone from the tree
+  (the git history and the alpha.11 release keep them). **The source is ahead of alpha.11: not built,
+  not numbered, not on a station** (`CHANGELOG.md`, "Unreleased"). A console with no `bind` setting
+  now listens on 127.0.0.1 only. **His console has no `bind` setting** (`ma3_status {log:true}`:
+  "production network"), so before he imports the next build he runs
+  `Plugin "MA3 MCP" "bind <console address>"` on the desk once, restarts the plugin, and I check the
+  log says `(settings)`. A client cannot send that argument (the guard refuses it). Asked him for the
+  version number and that desk step; `dist/` still holds alpha.11 on purpose (do not `make build`
+  into it before he gives a number). Tests never use a real address again.
 - Aaron asked 2026-11-05: could the MCP plugin be its own user, so Claude does not share his command
   line and screens? Not researched. Known: the plugin's commands run on the command line of the
   user who started it (`Root 20.1` lists `Cmdline 1` = User 5, `Cmdline 2` = User 2). Idea to test:
