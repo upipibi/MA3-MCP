@@ -5,6 +5,10 @@ local fake_fs = require("fake_fs")
 local json = require("json")
 local h = require("helpers")
 
+-- The tests use documentation addresses (RFC 5737), never a real network. The plugin picks its
+-- listening address by main.PROD_PREFIX, so the tests point that at the documentation range too.
+main.PROD_PREFIX = "^192%.0%.(%d+)%."
+
 local function setup(host_type)
   local fs = fake_socket.new()
   local fc = fake_console.new()
@@ -16,7 +20,7 @@ local function setup(host_type)
   local deps = {
     socket = fs, console_api = fc.api, fs = files, settings_path = "/lib/ma3_mcp_settings.json", log_path = "/tmp/ma3_mcp.log",
     Timer = function(fn, delay, count) timers[#timers + 1] = { fn = fn, delay = delay, count = count } end,
-    now = fs.gettime, dns_ips = function() return { "127.0.0.1", "10.11.3.10", "192.168.1.5" } end,
+    now = fs.gettime, dns_ips = function() return { "127.0.0.1", "192.0.2.10", "192.168.1.5" } end,
     ui = nil,
   }
   local Main, cleanup = main.entry("MA3 MCP", "ma3_mcp", {}, my_handle, deps)
@@ -70,7 +74,7 @@ end)
 h.describe("main start on a console binds the production address", function()
   local t = setup("Console")
   t.Main(nil, "")
-  h.eq(t.state.server.bind_host, "10.11.3.10")
+  h.eq(t.state.server.bind_host, "192.0.2.10")
   t.Main(nil, "off")
 end)
 
@@ -79,8 +83,8 @@ h.describe("main serves a tools/list with the pin and refuses without", function
   t.Main(nil, "")
   local pin = t.state.auth.pin
   local body = json.encode({ jsonrpc = "2.0", id = 1, method = "tools/list" })
-  local good = fake_socket.client({ chunks = { "POST /mcp HTTP/1.1\r\nhost: x\r\nauthorization: Bearer " .. pin .. "\r\nmcp-protocol-version: 2025-11-25\r\ncontent-type: application/json\r\ncontent-length: " .. #body .. "\r\n\r\n" .. body }, ip = "10.11.4.7" })
-  local bad = fake_socket.client({ chunks = { "POST /mcp HTTP/1.1\r\nhost: x\r\nauthorization: Bearer WRONGPIN\r\ncontent-length: " .. #body .. "\r\n\r\n" .. body }, ip = "10.11.4.8" })
+  local good = fake_socket.client({ chunks = { "POST /mcp HTTP/1.1\r\nhost: x\r\nauthorization: Bearer " .. pin .. "\r\nmcp-protocol-version: 2025-11-25\r\ncontent-type: application/json\r\ncontent-length: " .. #body .. "\r\n\r\n" .. body }, ip = "203.0.113.7" })
+  local bad = fake_socket.client({ chunks = { "POST /mcp HTTP/1.1\r\nhost: x\r\nauthorization: Bearer WRONGPIN\r\ncontent-length: " .. #body .. "\r\n\r\n" .. body }, ip = "203.0.113.8" })
   table.insert(t.fs.pending, good); table.insert(t.fs.pending, bad)
   run_timer(t, 4)
   h.truthy(good.sent:find("^HTTP/1.1 200"), good.sent)
@@ -91,12 +95,12 @@ h.describe("main serves a tools/list with the pin and refuses without", function
     h.truthy(names[n], "tool " .. n)
   end
   h.truthy(bad.sent:find("^HTTP/1.1 401"), bad.sent)
-  h.eq(t.state.auth.clients[1].ip, "10.11.4.8"); h.eq(t.state.auth.clients[1].bad_pin, 1)
-  h.eq(t.state.auth.clients[2].ip, "10.11.4.7"); h.eq(t.state.auth.clients[2].calls, 1)
+  h.eq(t.state.auth.clients[1].ip, "203.0.113.8"); h.eq(t.state.auth.clients[1].bad_pin, 1)
+  h.eq(t.state.auth.clients[2].ip, "203.0.113.7"); h.eq(t.state.auth.clients[2].calls, 1)
   h.eq(t.state.ctx.request_count, 1)
   t.Main(nil, "off")
   local saved = json.decode(t.files.files["/lib/ma3_mcp_settings.json"])
-  h.eq(saved.clients[1].ip, "10.11.4.8", "clients persisted at stop")
+  h.eq(saved.clients[1].ip, "203.0.113.8", "clients persisted at stop")
 end)
 
 h.describe("main arguments: pin, lua on/off, status, port, regen", function()
@@ -159,10 +163,10 @@ end)
 
 h.describe("main bind argument persists and is used on the next start", function()
   local t = setup("Console")
-  t.Main(nil, "bind 10.11.3.10")
-  h.eq(json.decode(t.files.files["/lib/ma3_mcp_settings.json"]).bind, "10.11.3.10")
+  t.Main(nil, "bind 192.0.2.10")
+  h.eq(json.decode(t.files.files["/lib/ma3_mcp_settings.json"]).bind, "192.0.2.10")
   t.Main(nil, "")
-  h.eq(t.state.server.bind_host, "10.11.3.10")
+  h.eq(t.state.server.bind_host, "192.0.2.10")
   t.Main(nil, "off")
   t.Main(nil, "bind auto")
   h.eq(json.decode(t.files.files["/lib/ma3_mcp_settings.json"]).bind, nil, "auto clears the override")
@@ -215,7 +219,7 @@ end)
 local function call(t, tool, args)
   local pin = t.state.auth.pin
   local body = json.encode({ jsonrpc = "2.0", id = 1, method = "tools/call", params = { name = tool, arguments = args or {} } })
-  local cl = fake_socket.client({ chunks = { "POST /mcp HTTP/1.1\r\nhost: x\r\nauthorization: Bearer " .. pin .. "\r\nmcp-protocol-version: 2025-11-25\r\ncontent-type: application/json\r\ncontent-length: " .. #body .. "\r\n\r\n" .. body }, ip = "10.11.4.7" })
+  local cl = fake_socket.client({ chunks = { "POST /mcp HTTP/1.1\r\nhost: x\r\nauthorization: Bearer " .. pin .. "\r\nmcp-protocol-version: 2025-11-25\r\ncontent-type: application/json\r\ncontent-length: " .. #body .. "\r\n\r\n" .. body }, ip = "203.0.113.7" })
   table.insert(t.fs.pending, cl)
   run_timer(t, 4)
   local r = json.decode(cl.sent:match("\r\n\r\n(.*)$"))

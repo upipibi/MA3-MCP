@@ -3,8 +3,8 @@ local fake_display = require("fake_display")
 local h = require("helpers")
 
 local function model(over)
-  local m = { running = true, address = "10.11.3.10:9800", pin = "ABCD2345", lua_enabled = false, stalled = false,
-    clients = { { ip = "10.11.4.7", name = "claude-code", last_seen = 1000, calls = 3, bad_pin = 0 }, { ip = "10.11.4.8", name = nil, last_seen = 990, calls = 0, bad_pin = 2 } },
+  local m = { running = true, address = "192.0.2.10:9800", pin = "ABCD2345", lua_enabled = false, stalled = false,
+    clients = { { ip = "203.0.113.7", name = "claude-code", last_seen = 1000, calls = 3, bad_pin = 0 }, { ip = "203.0.113.8", name = nil, last_seen = 990, calls = 0, bad_pin = 2 } },
     backups = { "Christmas 2026_mcp_1103_1420" }, display_index = 1 }
   for k, v in pairs(over or {}) do m[k] = v end
   return m
@@ -38,13 +38,13 @@ end)
 h.describe("ui shows state, address, pin, lua, clients, backups", function()
   local display, _, _, win = setup()
   local base = display.ScreenOverlay:find_all("BaseInput")[1]
-  h.truthy(base:find_text("Listening on 10.11.3.10:9800"), "address row")
+  h.truthy(base:find_text("Listening on 192.0.2.10:9800"), "address row")
   h.truthy(base:find_text("ABCD2345"), "pin shown")
   h.truthy(base:find_text("Off"), "On/Off button reads Off while running")
   local lua = base:find_all("CheckBox")[1]
   h.eq(lua.State, 0); h.eq(lua.Text, "Allow Lua execution")
-  h.truthy(base:find_text("10.11.4.7  claude-code  calls 3"), "client row")
-  h.truthy(base:find_text("10.11.4.8  bad PIN x2"), "bad pin row")
+  h.truthy(base:find_text("203.0.113.7  claude-code  calls 3"), "client row")
+  h.truthy(base:find_text("203.0.113.8  bad PIN x2"), "bad pin row")
   h.truthy(base:find_text("Christmas 2026_mcp_1103_1420"), "backup row")
   h.truthy(base:find_text("Display 1"), "display picker")
 end)

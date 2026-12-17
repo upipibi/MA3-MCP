@@ -31,7 +31,7 @@ end
 function Client:close() self.closed = true end
 
 function M.client(opts)
-  return setmetatable({ chunks = opts.chunks or {}, sent = "", ip = opts.ip or "10.11.4.50", port = 50000,
+  return setmetatable({ chunks = opts.chunks or {}, sent = "", ip = opts.ip or "203.0.113.50", port = 50000,
     send_limit = opts.send_limit }, Client)
 end
 

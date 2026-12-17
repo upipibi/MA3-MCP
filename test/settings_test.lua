@@ -13,13 +13,13 @@ end)
 h.describe("settings save and reload round trip", function()
   local fs = fake_fs.new()
   local s = settings.load(fs, "/x/s.json")
-  s.pin = "ABCD2345"; s.port = 9801; s.bind = "10.11.3.10"; s.display = 2
+  s.pin = "ABCD2345"; s.port = 9801; s.bind = "192.0.2.10"; s.display = 2
   s.backups = { "Show_mcp_1103_1420" }
-  s.clients = { { ip = "10.11.4.1", name = "claude-code", last_seen = 5, calls = 2, bad_pin = 0 } }
+  s.clients = { { ip = "203.0.113.1", name = "claude-code", last_seen = 5, calls = 2, bad_pin = 0 } }
   h.truthy(settings.save(fs, "/x/s.json", s))
   local s2 = settings.load(fs, "/x/s.json")
   h.eq(s2.generated, nil)
-  h.eq(s2.pin, "ABCD2345"); h.eq(s2.port, 9801); h.eq(s2.bind, "10.11.3.10"); h.eq(s2.display, 2)
+  h.eq(s2.pin, "ABCD2345"); h.eq(s2.port, 9801); h.eq(s2.bind, "192.0.2.10"); h.eq(s2.display, 2)
   h.eq(s2.backups[1], "Show_mcp_1103_1420"); h.eq(s2.clients[1].name, "claude-code")
   local again = fs.files["/x/s.json"]
   settings.save(fs, "/x/s.json", s2)

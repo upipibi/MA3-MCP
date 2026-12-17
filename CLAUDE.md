@@ -795,6 +795,14 @@ only route would be splitting each bar into single-head fixtures. Do not reopen 
 
 ## Open items
 
+- **Network range in the source (2026-12-17).** The tests and the 2026-11-03 plan used the console's
+  real address; they now use documentation addresses (RFC 5737), on Aaron's "scrub it". The old ones
+  stay in the git history. Still in the source: `M.PROD_PREFIX` in `src/main.lua` names the production
+  range, because the plugin picks its listening address by it. Taking it out changes behaviour (a
+  console with no `bind` setting would listen on 127.0.0.1 only), so it needs a new build, his number
+  and `Plugin "MA3 MCP" "bind <ip>"` on the desk first. Offered to him, not yet answered. Tests must
+  never use a real address again: `main_test.lua` points `PROD_PREFIX` at the documentation range.
+
 - Aaron asked 2026-11-05: could the MCP plugin be its own user, so Claude does not share his command
   line and screens? Not researched. Known: the plugin's commands run on the command line of the
   user who started it (`Root 20.1` lists `Cmdline 1` = User 5, `Cmdline 2` = User 2). Idea to test:
