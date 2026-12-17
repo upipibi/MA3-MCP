@@ -9,7 +9,7 @@ weekends of songs (Nov 29, Dec 6, Dec 13).
 
 **Last job, 2026-12-17:** `Macro 40` `TC Slot 1` and `Macro 41` `TC Slot 2` move the timecode shows he
 tagged `backup` (Timecode 1-15) between slots; built and run on the console, all left on slot 1.
-The macros were not in a saved show when the session ended (told him). Record:
+The show was saved with `ma3_save` at his `/save` the same day, macros included. Record:
 `docs/jobs/2026-12-17-tc-slot-macros.md`.
 
 **This repo is public.** No console or network addresses, no PIN, no private paths in anything that

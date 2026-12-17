@@ -13,7 +13,7 @@ based on if a timecode as a tag?" Then: "on console, I'll tag them with 'backup'
   the show's settings; the macros need no edit.
 
 Backup `Christmas 2026_mcp_1217_2200`. Undo groups `tc-slot-macro-40` and `tc-slot-macro-41` (closed),
-one per macro. The show was not saved by the job after the backup.
+one per macro. The show was saved with `ma3_save` at his `/save` the same day.
 
 ## How it was proven (on the console, his word; no timecode song was running)
 
