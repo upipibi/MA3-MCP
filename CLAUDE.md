@@ -3,9 +3,9 @@
 A grandMA3 Lua plugin that makes the grandMA3 light an MCP server. Public personal repo:
 https://github.com/upipibi/MA3-MCP (Aaron's, not the Northwoods org). State as of 2026-12-17:
 **v0.2.0-alpha.11 runs on the console** (his import from the stick), in the show file `Christmas 2026`.
-The newest GitHub pre-release is alpha.9; the alpha.10 and alpha.11 source is committed (his `/save`,
-2026-12-17) and not released: a release is his call and his number. The MCP has programmed three
-weekends of songs (Nov 29, Dec 6, Dec 13).
+**alpha.11 is also the newest GitHub pre-release** (2026-12-17, Aaron: "release alpha.11"; the zip's
+plugin file is byte for byte the build on the console). The next release is his to raise, with his
+number. The MCP has programmed three weekends of songs (Nov 29, Dec 6, Dec 13).
 
 **Last job, 2026-12-17:** `Macro 40` `TC Slot 1` and `Macro 41` `TC Slot 2` move the timecode shows he
 tagged `backup` (Timecode 1-15) between slots; built and run on the console, all left on slot 1.
@@ -123,8 +123,8 @@ it.** Everything below this block is older and is history where it disagrees.
   runs onPC); a memory ceiling from real numbers (start level on the desk is 8.5 MB); the O Come
   drum stem that is a different edit; the medley transcript that stops at 3:41.
 - **Committed 2026-12-17** (his `/save`): the alpha.10 and alpha.11 source, the new tools and the job
-  records since 2026-11-29. `make test` passes 3,829 on Lua 5.5 and 5.4. A GitHub release of alpha.11
-  is his call and his number.
+  records since 2026-11-29. `make test` passes 3,829 on Lua 5.5 and 5.4. alpha.11 was released on
+  GitHub as a pre-release the same day, on his word.
 - The stick and onPC's library on this Mac both hold alpha.11 (`make install-onpc`, 2026-12-03), so no
   import can bring an older build back.
 - Reply format: his global rules (label-first headings, tight budgets, no emojis, fun fact last).
@@ -638,7 +638,7 @@ behave in a way that allows it to crash the console". Rules: "Console safety" ab
 
 | Thing | State |
 | --- | --- |
-| Plugin on the console | **0.2.0-alpha.11 since 2026-12-03** (his import from the stick; alpha.9 and alpha.10 ran for minutes each the same morning). alpha.11 reads exports a page at a time and collects its own garbage; proven on the desk with 61 MB of song exports. Before it: 0.2.0-alpha.8 since 2026-11-21 (console and onPC; alpha.7 ran for an hour before it), imported by Aaron on onPC, Lua off on the console (confirmed by `ma3_status`). GitHub: 0.2.0-alpha.9 is the newest pre-release (2026-11-22; alpha.8 plus one hardening, not on a station). |
+| Plugin on the console | **0.2.0-alpha.11 since 2026-12-03** (his import from the stick; alpha.9 and alpha.10 ran for minutes each the same morning). alpha.11 reads exports a page at a time and collects its own garbage; proven on the desk with 61 MB of song exports. Before it: 0.2.0-alpha.8 since 2026-11-21 (console and onPC; alpha.7 ran for an hour before it), imported by Aaron on onPC, Lua off on the console (confirmed by `ma3_status`). GitHub: 0.2.0-alpha.11 is the newest pre-release (2026-12-17), the same build as on the console. |
 | Cue Display plugin (`../MA3 Cue Display/`) | Fixed and re-imported as `Plugin 38`, verified; released as 2.0.1 (the console copy still reports 2.0.0 until the next import). Details in that project's CLAUDE.md. |
 | Stage model | Imported from Capture as MVR; Aaron switched its 3D selection off himself. |
 | Portman layout | 90 elements + box in Layout 1. Aaron re-arranged them (master with two hexes stacked below); scaled to 45 x 45 to fit the default 1920 x 1080 area. |
@@ -647,7 +647,7 @@ behave in a way that allows it to crash the console". Rules: "Console safety" ab
 | Group 706 `Ladder LEDs` | All 600 ladder LEDs, one ladder per selection-grid row. Aaron confirmed the number and that the `Test` set stays out. |
 | Tornado XYZ | Closed: not possible for a five-head bar as one fixture, and Aaron dropped it (2026-11-05). |
 | Tornado rings and yokes in Layout 1 | Ring masters with 960 ring sections as tiny rings, yoke masters with 120 yoke sections as cells, each in a column hanging below its master, rows 200 apart (Aaron's own re-spacing of the rings set that pattern). Verified. |
-| Release | 0.2.0-alpha.9 published on GitHub as a pre-release (2026-11-22). The stations run alpha.8. `make release` writes `dist/MA3-MCP-<version>.zip`; bump `M.VERSION` in `src/main.lua` and `Version` in `plugin/MA3 MCP.xml` (0.2.0.N) together. |
+| Release | 0.2.0-alpha.11 published on GitHub as a pre-release (2026-12-17); before it alpha.9 (2026-11-22). `make release` writes `dist/MA3-MCP-<version>.zip`; bump `M.VERSION` in `src/main.lua` and `Version` in `plugin/MA3 MCP.xml` (0.2.0.N) together. |
 | Timecode pool | Read 2026-12-17: he renumbered it. 21 shows: 1-15 (the Christmas songs, tagged `backup`, offsets 2h to 16h), 23, 36-40, all on slot 1. Macros 40 / 41 move the tagged ones between slot 1 and 2. (Built 2026-11-05 as 28 shows at 1-13 and 54-68.) |
 | Cue Display grid view (timecode + fades) | 2.1.0 runs on the console (after a bundler fix) and is on GitHub as a pre-release; timecode rolling and a running song still to be checked on Sunday 2026-11-08. |
 
